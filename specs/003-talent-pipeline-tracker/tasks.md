@@ -1,0 +1,81 @@
+# Tareas: Talent Pipeline Tracker de Nexova
+
+**Funcionalidad:** `003-talent-pipeline-tracker`
+**Referencias:** [spec.md](./spec.md), [plan.md](./plan.md), [CONTEXT.md](./CONTEXT.md)
+**Estado:** Pendiente de implementación. No marques una tarea como completada hasta cumplir su criterio de verificación.
+
+## Fase 1: cerrar y verificar el contrato de la API
+
+**Dependencia:** ninguna. **Referencia:** plan §4; spec §4 y RF-12.
+
+- [ ] **1.1 — Revisar OpenAPI vigente.** Confirmar rutas, parámetros, campos requeridos/opcionales y códigos de respuesta de `RecordCreate`, `RecordPatch`, `RecordOut` y `NoteCreate`. **Verificar:** los hallazgos coinciden con la documentación publicada y no se añade `DELETE /records/{id}` al alcance de la UI.
+- [ ] **1.2 — Inspeccionar respuesta del listado.** Consultar `GET /records` sin mutar datos y observar estructura JSON, cantidad de registros y metadatos de paginación. **Verificar:** se identifica cómo solicitar/recorrer páginas y se documenta si los metadatos existen.
+- [ ] **1.3 — Inspeccionar respuesta de notas.** Tomar un ID del listado y consultar `GET /records/{id}/notes`. **Verificar:** queda identificado el formato real de cada nota; no se crean, actualizan ni borran registros o notas durante esta tarea.
+- [ ] **1.4 — Confirmar formatos auxiliares.** Consultar un detalle por ID y observar valores nullable, fechas, `notes_count` y comportamiento de IDs inexistentes. **Verificar:** las decisiones necesarias para los tipos y mensajes de error quedan respaldadas por una respuesta o por OpenAPI.
+- [ ] **1.5 — Resolver discrepancias del contrato.** Registrar en los tipos implementados de la fase 2 el formato observado para listado, paginación y notas; si difiere de OpenAPI, no asumir campos no observados. **Verificar:** cada tipo de respuesta usado por la app tiene una fuente identificable.
+
+## Fase 2: fundamentos, tipos, servicios y sistema visual
+
+**Dependencia:** fase 1. **Referencia:** plan §5; spec §3, §4.2, §4.3, §7 y §8.
+
+- [ ] **2.1 — Consultar las guías locales de Next.js 16.** Revisar la documentación instalada relevante para App Router, Server/Client Components, `useSearchParams`, `loading.tsx` y `error.tsx`. **Verificar:** las decisiones de implementación respetan la versión instalada y no dependen de ejemplos incompatibles de versiones anteriores.
+- [ ] **2.2 — Definir los tipos de API.** Crear `uis/talent-pipeline-tracker/types/api.ts` con enums/uniones de estado y etapa, tipos de entrada/salida y respuestas verificadas. **Verificar:** los valores de estado/etapa coinciden con CONTEXT.md, los campos coinciden con OpenAPI y listado/notas no usan tipos inventados.
+- [ ] **2.3 — Crear el cliente HTTP común.** Crear `uis/talent-pipeline-tracker/lib/api-client.ts` usando `NEXT_PUBLIC_API_URL`, `fetch`, JSON y `async`/`await`. **Verificar:** un GET exitoso se deserializa, una respuesta sin cuerpo `204` no intenta parsear JSON, y fallos HTTP/red se convierten en errores manejables sin registrar datos personales.
+- [ ] **2.4 — Crear el servicio de registros.** Crear `uis/talent-pipeline-tracker/lib/records-api.ts` con funciones tipadas para listar, obtener, crear, reemplazar y actualizar registros. **Verificar:** las URLs/métodos/cuerpos corresponden a `GET/POST/PUT/PATCH /records` y los query parameters se construyen correctamente.
+- [ ] **2.5 — Crear el servicio de notas.** Crear `uis/talent-pipeline-tracker/lib/notes-api.ts` para listar, añadir y eliminar notas. **Verificar:** usa las rutas `/records/{id}/notes`, envía `{ content }` al crear y trata `204` al borrar según el contrato confirmado.
+- [ ] **2.6 — Centralizar etiquetas visibles.** Crear `uis/talent-pipeline-tracker/lib/labels.ts` con el mapeo completo de estados y etapas a las etiquetas españolas de CONTEXT.md. **Verificar:** cada valor API tiene una etiqueta y los servicios siguen enviando el valor crudo correcto.
+- [ ] **2.7 — Preparar estilos y layout base.** Adaptar `app/layout.tsx` y `app/globals.css` a los tokens aplicables de `uis/website/docs/DESIGN.md`. **Verificar:** identidad Nexova, responsive y foco visible; el borde `#D5DFE6` no es el único indicador de controles.
+- [ ] **2.8 — Crear componentes de estado y etiqueta.** Implementar `components/ui/AsyncState.tsx` y `StatusStageLabel.tsx`. **Verificar:** los estados de carga, error y vacío se distinguen sin depender solo del color, y los labels nunca muestran valores crudos.
+- [ ] **2.9 — Validar la fundación.** Ejecutar `npm run lint` y `npm run build` desde `uis/talent-pipeline-tracker/`. **Verificar:** ambos comandos terminan correctamente antes de iniciar las vistas.
+
+## Fase 3: listado, filtros, búsqueda y navegación
+
+**Dependencia:** fase 2. **Referencia:** plan §6; spec RF-01–RF-05 y criterios 1–4.
+
+- [ ] **3.1 — Implementar la carga del listado.** Sustituir `app/page.tsx` para solicitar registros mediante el servicio y presentar `CandidateList`. **Verificar:** muestra nombre, puesto, estado y etapa desde datos de API, y maneja carga, éxito, vacío y error.
+- [ ] **3.2 — Mostrar los datos con etiquetas.** Crear `components/candidates/CandidateList.tsx` y usar `StatusStageLabel`. **Verificar:** los registros se leen de un vistazo y no aparece ningún valor crudo de estado/etapa.
+- [ ] **3.3 — Añadir filtros de estado y etapa.** Crear `components/candidates/CandidateFilters.tsx` y sincronizar `status` y `stage` con la URL usando la API de navegación documentada de Next.js 16. **Verificar:** cada filtro funciona individualmente y combinado, actualiza resultados sin recarga y solo admite valores válidos.
+- [ ] **3.4 — Añadir búsqueda por nombre/email.** Sincronizar el campo con `search` en la URL y el parámetro del endpoint. **Verificar:** encuentra por nombre y por email, limpiar el campo elimina `search`, y la navegación no recarga el documento.
+- [ ] **3.5 — Implementar paginación completa.** Respetar `page` y `limit` y la forma de respuesta verificada en fase 1. **Verificar:** se puede llegar a candidaturas posteriores a la página inicial y al cambiar filtros/búsqueda no se mantienen páginas inválidas.
+- [ ] **3.6 — Preservar el contexto al abrir detalle.** Añadir enlaces desde cada fila que incluyan retorno interno al listado. **Verificar:** detalle abierto desde un listado filtrado conserva `status`, `stage`, `search`, `page` y `limit` al volver; una URL de retorno externa se rechaza.
+- [ ] **3.7 — Comprobar errores y reintento del listado.** Simular una falla de lectura mediante desconexión o respuesta de error no destructiva. **Verificar:** se presenta un mensaje comprensible y el reintento conserva query parameters.
+
+## Fase 4: detalle, pipeline y notas
+
+**Dependencia:** fases 2 y 3. **Referencia:** plan §7; spec RF-06–RF-08 y criterios 5–7.
+
+- [ ] **4.1 — Implementar la ruta de detalle.** Crear `app/candidates/[id]/page.tsx` y `components/candidates/CandidateDetail.tsx` con `GET /records/{id}`. **Verificar:** se muestran todos los campos de spec RF-06 y no se generan enlaces vacíos para LinkedIn/CV.
+- [ ] **4.2 — Manejar carga y candidatura inexistente.** Presentar estados de carga, error y not found con opción de volver. **Verificar:** un ID no encontrado no deja una pantalla vacía y el regreso conserva el contexto interno cuando existe.
+- [ ] **4.3 — Actualizar estado con PATCH.** Añadir control de estado y enviar únicamente `{ status }` a `PATCH /records/{id}`. **Verificar:** la UI cambia tras éxito, conserva etapa y otros datos, y muestra error sin fingir éxito si falla.
+- [ ] **4.4 — Actualizar etapa con PATCH.** Añadir control de etapa y enviar únicamente `{ stage }`. **Verificar:** la UI cambia tras éxito, conserva estado y otros datos, y muestra etiquetas españolas antes y después.
+- [ ] **4.5 — Listar notas solo en detalle.** Crear `components/notes/NotesPanel.tsx` e integrar `GET /records/{id}/notes`. **Verificar:** notas visibles únicamente en detalle y respuesta vacía representada con un estado vacío.
+- [ ] **4.6 — Añadir nota interna.** Enviar `{ content }` mediante `POST /records/{id}/notes`. **Verificar:** contenido vacío se bloquea, la nota aparece tras éxito y un error mantiene el texto para reintentar.
+- [ ] **4.7 — Eliminar nota.** Conectar cada acción de eliminación a `DELETE /records/{id}/notes/{note_id}`. **Verificar:** solo desaparece la nota confirmada por la API; ante fallo la nota permanece visible.
+- [ ] **4.8 — Sincronizar notas y contador.** Actualizar la lista y `notes_count` tras añadir/eliminar sin recargar la página. **Verificar:** la cantidad corresponde a las notas visibles y las acciones no crean duplicados por doble envío.
+- [ ] **4.9 — Probar operaciones de escritura del detalle con datos propios.** Crear una candidatura de prueba desde el formulario cuando esté disponible; usarla para PATCH y CRUD de notas. **Verificar:** las operaciones afectan solo ese ID y solo se limpian notas/candidatura creadas por la prueba.
+
+## Fase 5: alta y edición
+
+**Dependencia:** fases 2 y 4. **Referencia:** plan §8; spec RF-09, RF-10 y §6.
+
+- [ ] **5.1 — Crear el formulario compartido.** Implementar `components/candidates/CandidateForm.tsx` con modos de alta y edición. **Verificar:** incluye nombre, email, teléfono, puesto, LinkedIn, CV y experiencia; los opcionales y requeridos corresponden a `RecordCreate`.
+- [ ] **5.2 — Validar datos localmente.** Validar los cinco campos requeridos, formato de email y valor numérico de experiencia, sin imponer restricciones no especificadas. **Verificar:** los errores se asocian a sus controles, se anuncian accesiblemente y corregir un campo no borra los demás.
+- [ ] **5.3 — Implementar alta.** Crear `app/candidates/new/page.tsx` y enviar mediante `POST /records`. **Verificar:** el cuerpo contiene los campos correctos, el éxito ofrece feedback y navega al detalle de la respuesta creada.
+- [ ] **5.4 — Conservar formulario ante errores.** Mostrar errores HTTP, incluida la respuesta `422`, y errores de red en lenguaje comprensible. **Verificar:** valores permanecen editables, no se muestran trazas y se permite reintentar.
+- [ ] **5.5 — Precargar edición.** Crear `app/candidates/[id]/edit/page.tsx` y cargar `GET /records/{id}`. **Verificar:** los campos editables coinciden con el registro y los valores nulos opcionales se representan como vacíos sin perderse.
+- [ ] **5.6 — Guardar edición con PUT completo.** Enviar `PUT /records/{id}` con todos los campos de `RecordCreate`, no solo el modificado. **Verificar:** la respuesta actualiza el detalle y el resto de datos del registro se conserva.
+- [ ] **5.7 — Mantener navegación después de guardar.** Tras crear/editar, regresar al detalle y permitir volver al origen. **Verificar:** edición vuelve al mismo detalle y su retorno restaura los filtros, búsqueda y página del listado inicial.
+- [ ] **5.8 — Probar alta/edición usando solo una candidatura propia.** Crear un registro sintético, editarlo y verificar errores/success. **Verificar:** no se cambia ningún registro preexistente; cualquier limpieza se limita al ID creado para esta prueba.
+
+## Fase 6: integración visual, accesibilidad y aceptación final
+
+**Dependencia:** fases 2–5. **Referencia:** plan §9; spec RNF-01–RNF-06, §8.1 y criterios 1–13.
+
+- [ ] **6.1 — Revisar consistencia con DESIGN.md.** Comparar paleta, tipografía disponible, espaciado y jerarquía visual con `uis/website/docs/DESIGN.md`, adaptados al uso operativo. **Verificar:** no se copia el hero, la navegación comercial ni los CTA de marketing.
+- [ ] **6.2 — Revisar responsive y legibilidad.** Probar listado, detalle, filtros y formularios en viewport móvil, tablet y escritorio. **Verificar:** no hay desbordamientos ni solapamientos, y las tablas/controles siguen siendo utilizables.
+- [ ] **6.3 — Revisar teclado, foco y contraste.** Recorrer todas las rutas con teclado y comprobar foco, etiquetas, errores y estados accesibles. **Verificar:** foco visible, contraste aplicable AA y ningún estado comunicado solo por color.
+- [ ] **6.4 — Comprobar etiquetas y privacidad.** Buscar visualmente estados/etapas en todas las vistas y revisar consola/almacenamiento del navegador. **Verificar:** solo aparecen etiquetas de CONTEXT.md, no hay datos personales en logs ni persistencia local.
+- [ ] **6.5 — Ejecutar aceptación funcional completa.** Recorrer listado, filtros, búsqueda, paginación, detalle, PATCH, notas, alta, edición, carga/error/vacío y preservación de contexto. **Verificar:** cada criterio de aceptación de `spec.md` §11 queda comprobado o se documenta como bloqueado.
+- [ ] **6.6 — Ejecutar lint y build finales.** Ejecutar `npm run lint` y `npm run build` desde `uis/talent-pipeline-tracker/`. **Verificar:** ambos finalizan sin errores introducidos por esta entrega.
+- [ ] **6.7 — Revisar el diff y whitespace.** Ejecutar `git diff --check` y revisar archivos nuevos, estado de Git y ausencia de cambios ajenos/secretos. **Verificar:** el diff está limpio, `.env.local` no está staged ni incluido y no hay dependencias añadidas.
+- [ ] **6.8 — Registrar el resultado de validación.** Anotar qué comandos y escenarios se ejecutaron y cualquier limitación del servicio o del navegador. **Verificar:** el informe distingue pruebas ejecutadas de las no disponibles; no afirma una suite automatizada inexistente.
