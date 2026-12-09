@@ -36,6 +36,7 @@ export interface RecordOut {
   notes_count: number;
   applied_at: string;
   updated_at: string;
+  notes?: NoteOut[];
 }
 
 export interface RecordsListResponse {
