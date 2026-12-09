@@ -8,10 +8,19 @@
 
 **Dependencia:** ninguna. **Referencia:** plan §4; spec §4 y RF-12.
 
-- [ ] **1.1 — Revisar OpenAPI vigente.** Confirmar rutas, parámetros, campos requeridos/opcionales y códigos de respuesta de `RecordCreate`, `RecordPatch`, `RecordOut` y `NoteCreate`. **Verificar:** los hallazgos coinciden con la documentación publicada y no se añade `DELETE /records/{id}` al alcance de la UI.
-- [ ] **1.2 — Inspeccionar respuesta del listado.** Consultar `GET /records` sin mutar datos y observar estructura JSON, cantidad de registros y metadatos de paginación. **Verificar:** se identifica cómo solicitar/recorrer páginas y se documenta si los metadatos existen.
-- [ ] **1.3 — Inspeccionar respuesta de notas.** Tomar un ID del listado y consultar `GET /records/{id}/notes`. **Verificar:** queda identificado el formato real de cada nota; no se crean, actualizan ni borran registros o notas durante esta tarea.
-- [ ] **1.4 — Confirmar formatos auxiliares.** Consultar un detalle por ID y observar valores nullable, fechas, `notes_count` y comportamiento de IDs inexistentes. **Verificar:** las decisiones necesarias para los tipos y mensajes de error quedan respaldadas por una respuesta o por OpenAPI.
+- [x] **1.1 — Revisar OpenAPI vigente.** Confirmar rutas, parámetros, campos requeridos/opcionales y códigos de respuesta de `RecordCreate`, `RecordPatch`, `RecordOut` y `NoteCreate`. **Verificar:** los hallazgos coinciden con la documentación publicada y no se añade `DELETE /records/{id}` al alcance de la UI.
+- [x] **1.2 — Inspeccionar respuesta del listado.** Consultar `GET /records` sin mutar datos y observar estructura JSON, cantidad de registros y metadatos de paginación. **Verificar:** se identifica cómo solicitar/recorrer páginas y se documenta si los metadatos existen.
+
+  Observado el 2026-12-09: `GET /records?page=1&limit=2` devuelve un objeto con `total`, `page`, `limit` y `data` (array); se observaron 100 registros en total y 2 en esa página. Con `page=2&limit=2`, la respuesta indica página 2 y devuelve 2 registros; el total es una instantánea, no una constante del contrato. El listado observado incluye también `notes`, campo no descrito por `RecordOut` en OpenAPI; no se supone que forme parte de ese modelo.
+
+- [x] **1.3 — Inspeccionar respuesta de notas.** Tomar un ID del listado y consultar `GET /records/{id}/notes`. **Verificar:** queda identificado el formato real de cada nota; no se crean, actualizan ni borran registros o notas durante esta tarea.
+
+  Observado el 2026-12-09 mediante GET: la respuesta es un objeto con `data` (array) y `meta` (objeto). Una nota observada contenía `id`, `record_id`, `content` y `created_at`, todos de tipo string. OpenAPI no describe estos campos de respuesta; la observación no garantiza la estructura completa ni los casos vacíos.
+
+- [x] **1.4 — Confirmar formatos auxiliares.** Consultar un detalle por ID y observar valores nullable, fechas, `notes_count` y comportamiento de IDs inexistentes. **Verificar:** las decisiones necesarias para los tipos y mensajes de error quedan respaldadas por una respuesta o por OpenAPI.
+
+  Observado el 2026-12-09 mediante GET: un detalle respondió HTTP 200 con `linkedin_url` y `cv_url` como strings, `applied_at` y `updated_at` como strings interpretables como fecha, y `notes_count` numérico. La nulabilidad de ambos enlaces procede de `RecordOut` en OpenAPI; no se observó en este detalle. Un ID inexistente respondió HTTP 404 con la clave `error`; el formato de errores de validación `422` está documentado como `HTTPValidationError` en OpenAPI, sin probar una escritura.
+
 - [ ] **1.5 — Resolver discrepancias del contrato.** Registrar en los tipos implementados de la fase 2 el formato observado para listado, paginación y notas; si difiere de OpenAPI, no asumir campos no observados. **Verificar:** cada tipo de respuesta usado por la app tiene una fuente identificable.
 
 ## Fase 2: fundamentos, tipos, servicios y sistema visual
