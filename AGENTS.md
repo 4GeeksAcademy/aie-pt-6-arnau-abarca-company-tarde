@@ -1,9 +1,13 @@
-- **Ejecución y visualización:** antes de diagnosticar una landing que no carga, confirma el directorio de trabajo (`pwd`) y la URL/puerto utilizados. La página enlaza `assets/styles.css`, un artefacto generado e ignorado por Git: desde `uis/website/`, ejecuta `npm ci` si faltan dependencias y `npm run build` antes de servir. Sirve exclusivamente `uis/website/`, nunca la raíz del monorepo; verifica `/`, `/assets/styles.css` y los recursos locales por HTTP, comprobando tanto el código como el contenido devuelto. Un HTTP 200 en `/` no basta si es un listado de directorio. No supongas que un servidor sigue activo ni que la terminal está en el directorio esperado.
-- **Validación:** usar los comandos del README y comprobaciones enfocadas; no añadir tests sin petición. Máximo dos intentos de corrección por fallo; después, informar y esperar. Distinguir los fallos de entorno de los del sitio y documentar solo resultados observados.
-
 # Instrucciones del proyecto
 
+**Actualizado:** 2026-12-11.
+
 Estas instrucciones se aplican a todo el monorepo. Conserva las convenciones locales de cada carpeta y limita cada tarea al alcance solicitado.
+
+## Ejecución y validación
+
+- **Ejecución y visualización:** antes de diagnosticar una landing que no carga, confirma el directorio de trabajo (`pwd`) y la URL/puerto utilizados. La página enlaza `assets/styles.css`, un artefacto generado e ignorado por Git: desde `uis/website/`, ejecuta `npm ci` si faltan dependencias y `npm run build` antes de servir. Sirve exclusivamente `uis/website/`, nunca la raíz del monorepo; verifica `/`, `/assets/styles.css` y los recursos locales por HTTP, comprobando tanto el código como el contenido devuelto. Un HTTP 200 en `/` no basta si es un listado de directorio. No supongas que un servidor sigue activo ni que la terminal está en el directorio esperado.
+- **Validación:** usar los comandos del README y comprobaciones enfocadas; no añadir tests sin petición. Máximo dos intentos de corrección por fallo; después, informar y esperar. Distinguir los fallos de entorno de los del sitio y documentar solo resultados observados.
 
 ## Contexto obligatorio
 
@@ -27,6 +31,16 @@ Lee también el README de la carpeta o componente que vayas a modificar. Consult
   - Configuración de entorno, seguridad, infraestructura o despliegue, incluidos `.devcontainer/**`, `infra/**` y manifiestos de despliegue en la raíz, como `docker-compose.yml`.
 - Una petición explícita que identifique el archivo o recurso y el cambio solicitado cuenta como autorización; no pidas confirmación redundante. Nunca expongas el valor de un secreto.
 - Esta lista es una salvaguarda recomendada para el proyecto, no una afirmación de que ya exista una política formal. No bloquees cambios normales de código que formen parte de una solicitud explícita.
+
+## Talent Pipeline Tracker (añadido 2026-12-11)
+
+- Implementa en `uis/talent-pipeline-tracker/` con Next.js App Router. Consulta `specs/003-talent-pipeline-tracker/spec.md` y `specs/003-talent-pipeline-tracker/CONTEXT.md` para el alcance y las etiquetas del dominio.
+- Usa los scripts existentes desde la carpeta de la app: `npm run dev`, `npm run lint` y `npm run build`. No añadas dependencias sin autorización explícita.
+- Configura `NEXT_PUBLIC_API_URL` localmente. No incluyas secretos ni credenciales en variables `NEXT_PUBLIC_*` ni versionas `.env.local`.
+- Rutas de API usadas por la app: `GET/POST /records`, `GET/PUT/PATCH /records/{id}`, `GET/POST /records/{id}/notes` y `DELETE /records/{id}/notes/{note_id}`.
+- Mantén `status` y `stage` como valores de API internamente; muestra siempre las etiquetas españolas de `specs/003-talent-pipeline-tracker/CONTEXT.md`.
+- Conserva `status`, `stage`, `search`, `page` y `limit` al navegar y volver al listado. Acepta únicamente rutas internas como destino de retorno.
+- No ofrezcas eliminar candidaturas en la UI. Para validar escrituras, usa un ID sintético propio y limita cualquier limpieza a los datos creados por esa prueba.
 
 ## Web de Nexova: hallazgos de la auditoría
 
