@@ -1,6 +1,6 @@
 # Progreso del proyecto
 
-**Actualizado:** 2026-10-25.
+**Actualizado:** 2026-12-11.
 
 ## Estado actual del desarrollo
 
@@ -12,6 +12,13 @@
 - El 2026-10-25 se añadieron canonicals autorreferentes a la landing (`https://nexova.com/`) y al formulario (`https://nexova.com/application.html`). `npm run build`, las comprobaciones de sintaxis JavaScript y `git diff --check` finalizaron correctamente; también se comprobó que los valores exactos constan en ambos HTML. El README de la web registra el alcance y límites: no se verificaron publicación, accesibilidad externa ni indexación. No se añadieron `robots.txt` ni `sitemap.xml`; quedan pendientes confirmar producción e indexabilidad del formulario.
 - El formulario de talento es una entrega independiente y está implementado en [application.html](../uis/website/application.html), [validation.js](../uis/website/validation.js) y Tailwind. Su header ahora usa `sticky top-0 z-20`, igual que el de la landing, para permanecer arriba al desplazarse. La aceptación interactiva sigue abierta: en [tasks.md de la entrega 002](../specs/002-talent-form-nexova/tasks.md), las tareas 4.2–4.9 están sin marcar. La matriz [talent-form-acceptance.md](../uis/website/docs/talent-form-acceptance.md) registra qué se revisó estáticamente y qué requiere navegador.
 - El contexto general se mantiene en [projectbrief.md](./projectbrief.md) y [techContext.md](./techContext.md). FastAPI sigue siendo una propuesta, no una API implementada; la organización general del monorepo se describe en [README.es.md](../README.es.md).
+
+### Talent Pipeline Tracker — Hito 003 (actualizado 2026-12-11)
+
+- Implementados el contrato de API, los tipos, el cliente HTTP y servicios, el listado, filtros, búsqueda y paginación, detalle, cambios de estado/etapa, notas, alta, edición y estados visuales. Rutas principales: `/`, `/candidates/[id]`, `/candidates/new` y `/candidates/[id]/edit`.
+- `npm run lint`, `npm run build` y `git diff --check` finalizaron correctamente desde `uis/talent-pipeline-tracker/`. Las rutas `/` y `/candidates/new` respondieron HTTP 200.
+- La revisión manual del 2026-12-11 recorrió listado, filtros, búsqueda, paginación, detalle, PATCH, notas, alta, edición y navegación, sin identificar errores importantes. Las escrituras se probaron con un registro sintético propio y se limpió únicamente ese registro y sus datos de prueba.
+- Pendientes la comprobación visual real en distintos viewports y el recorrido completo con teclado/lector de pantalla. No hay suite automatizada de tests ni despliegue de producción confirmado.
 
 ## Validaciones realizadas
 

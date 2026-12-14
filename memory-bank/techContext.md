@@ -1,6 +1,6 @@
 # Contexto técnico
 
-**Actualizado:** 2026-10-25.
+**Actualizado:** 2026-12-11.
 
 ## Stack tecnológico
 
@@ -31,6 +31,16 @@ La entrada Tailwind genera `assets/styles.css` minificado, excluido de Git junto
 **Incidencia operativa confirmada (2026-10-23):** el CSS generado puede no estar presente tras un checkout o una limpieza porque está ignorado por Git. La landing se visualiza sin sus estilos hasta ejecutar `npm run build`. Además, iniciar `http-server` desde la raíz del monorepo sirve el contenido equivocado: `/` puede mostrar un índice y las rutas relativas de la landing responden 404. Ejecutar y servir desde `uis/website/`; el diagnóstico debe comprobar el directorio, no inferir que el build o el servidor son correctos por una respuesta 200 en `/`.
 
 Existe además metadata para el paquete privado `@repo/shared-types` en [package.json del paquete compartido](../packages/shared/package.json); no implica un runner de workspace en la raíz. La guía [README.es.md](../README.es.md) recomienda **FastAPI** para una API centralizada, pero esa API no está implementada. La elección de HTML estático solo confirma el frontend de la landing; no decide el stack de futuras interfaces, base de datos, modelos de IA, autenticación o despliegue.
+
+### Talent Pipeline Tracker (añadido 2026-12-11)
+
+- Aplicación independiente en [uis/talent-pipeline-tracker](../uis/talent-pipeline-tracker/): Next.js App Router 16.4.6, React 19.3.0, TypeScript 5 y Tailwind CSS 4.3.3.
+- Consume la API Talent Tracker externa y compartida mediante `fetch` y `NEXT_PUBLIC_API_URL`. No tiene backend propio, API Routes, base de datos, persistencia propia, store global ni librería adicional de estado.
+- Estructura principal: `types/api.ts`, `lib/`, `components/candidates/`, `components/notes/` y `components/ui/`. Los scripts disponibles son `npm run dev`, `npm run lint` y `npm run build`, ejecutados desde el directorio de la app.
+- El listado serializa `status`, `stage`, `search`, `page` y `limit` en la URL. `useSearchParams` se usa en un Client Component envuelto en `Suspense` desde `app/page.tsx`.
+- Las rutas `/candidates/[id]` y `/candidates/[id]/edit` declaran `export const instant = false` y esperan `connection()` antes de consultar datos externos, evitando prerenderizar esas páginas con datos de la API.
+- La app usa `GET/POST /records`, `GET/PUT/PATCH /records/{id}` y operaciones de notas en `/records/{id}/notes`. La UI no permite eliminar candidaturas; las escrituras y limpiezas de validación se limitaron a un registro sintético propio.
+- No hay suite automatizada ni despliegue de producción confirmados; las validaciones y limitaciones observadas están en [progress.md](./progress.md) y [tasks.md de la entrega 003](../specs/003-talent-pipeline-tracker/tasks.md).
 
 ### Ejecución y verificaciones de la web
 
