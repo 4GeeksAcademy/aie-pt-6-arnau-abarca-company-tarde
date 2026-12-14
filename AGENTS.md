@@ -1,6 +1,6 @@
 # Instrucciones del proyecto
 
-**Actualizado:** 2026-12-11.
+**Actualizado:** 2026-12-14.
 
 Estas instrucciones se aplican a todo el monorepo. Conserva las convenciones locales de cada carpeta y limita cada tarea al alcance solicitado.
 
@@ -19,6 +19,8 @@ Antes de empezar cualquier tarea, lee estos documentos:
 
 Lee también el README de la carpeta o componente que vayas a modificar. Consulta `CONTEXT.es.md` y los documentos de `contexts/nexova/` cuando necesites datos o reglas del negocio. Trata las recomendaciones técnicas como propuestas hasta que una implementación o decisión documentada las confirme.
 
+Para tareas transversales, consulta también `docs/ARQUITECTURE_PROPOSAL.md` como referencia; sigue pendiente de decisión.
+
 ## Alcance y protección
 
 - Respeta la organización del monorepo descrita en `README.es.md`; documenta cada aplicación, servicio, agente o pipeline en su área correspondiente.
@@ -34,7 +36,7 @@ Lee también el README de la carpeta o componente que vayas a modificar. Consult
 
 ## Talent Pipeline Tracker (añadido 2026-12-11)
 
-- Implementa en `uis/talent-pipeline-tracker/` con Next.js App Router. Consulta `specs/003-talent-pipeline-tracker/spec.md` y `specs/003-talent-pipeline-tracker/CONTEXT.md` para el alcance y las etiquetas del dominio.
+- Implementa en `uis/talent-pipeline-tracker/` con Next.js App Router. Consulta `specs/004-talent-pipeline-tracker/spec.md` y `specs/004-talent-pipeline-tracker/CONTEXT.md` para el alcance y las etiquetas del dominio.
 - Usa los scripts existentes desde la carpeta de la app: `npm run dev`, `npm run lint` y `npm run build`. No añadas dependencias sin autorización explícita.
 - Configura `NEXT_PUBLIC_API_URL` localmente. No incluyas secretos ni credenciales en variables `NEXT_PUBLIC_*` ni versionas `.env.local`.
 - Rutas de API usadas por la app: `GET/POST /records`, `GET/PUT/PATCH /records/{id}`, `GET/POST /records/{id}/notes` y `DELETE /records/{id}/notes/{note_id}`.
