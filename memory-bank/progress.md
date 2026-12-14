@@ -1,6 +1,6 @@
 # Progreso del proyecto
 
-**Actualizado:** 2026-12-11.
+**Actualizado:** 2026-12-14.
 
 ## Estado actual del desarrollo
 
@@ -19,6 +19,11 @@
 - `npm run lint`, `npm run build` y `git diff --check` finalizaron correctamente desde `uis/talent-pipeline-tracker/`. Las rutas `/` y `/candidates/new` respondieron HTTP 200.
 - La revisión manual del 2026-12-11 recorrió listado, filtros, búsqueda, paginación, detalle, PATCH, notas, alta, edición y navegación, sin identificar errores importantes. Las escrituras se probaron con un registro sintético propio y se limpió únicamente ese registro y sus datos de prueba.
 - Pendientes la comprobación visual real en distintos viewports y el recorrido completo con teclado/lector de pantalla. No hay suite automatizada de tests ni despliegue de producción confirmado.
+
+### Procesamiento de candidatos y propuesta de arquitectura
+
+- **Procesamiento de candidatos — hito 003:** implementados los modelos y utilidades TypeScript de selección en [packages/automatizaciones/](../packages/automatizaciones/). Las tareas de la [especificación](../specs/003-candidate-processing/tasks.md) figuran completadas; el paquete no dispone de runner de pruebas ni typecheck configurado.
+- **Propuesta de arquitectura:** documentada una [propuesta transversal para Nexova](../docs/ARQUITECTURE_PROPOSAL.md), con consideraciones específicas sobre modelos, scoring determinista, validación, privacidad y métricas de selección. La propuesta no acredita la implementación del backend ni de las integraciones.
 
 ## Validaciones realizadas
 
@@ -39,7 +44,7 @@ Los resultados y sus límites están documentados en [README.es.md de la web](..
 - En el intento documentado del 2026-10-23, PageSpeed Insights respondió HTTP 429 por cuota agotada. Lighthouse 13.5.0 no obtuvo un informe: Chromium no arrancó; la inspección del entorno identificó la dependencia de sistema `libglib-2.0.so.0` ausente. No se instaló software del sistema y no existe puntuación ni captura de rendimiento válida. Consultar [README.es.md de la web](../uis/website/README.es.md) y [matriz de aceptación](../uis/website/docs/acceptance.md).
 - La integración del formulario permanece bloqueada por su entrega independiente. La referencia al mercado latinoamericano sigue pendiente de aclaración; no se deben inventar sedes ni publicar direcciones exactas sin confirmar, según [AGENTS.md](../AGENTS.md).
 - La investigación de keyword objetivo y la discrepancia entre «más de 10 años» en el hero y «15 años» en otras partes siguen pendientes de decisión de contenido. No se modificaron textos comerciales por la actualización de canonical.
-- El stack confirmado se limita a la web estática. Persistencia, IA, autenticación, observabilidad, CI/CD y despliegue de producción siguen por definir; véase [techContext.md](./techContext.md).
+- El stack implementado incluye la web estática, el frontend del tracker y las utilidades TypeScript de selección. Persistencia propia, IA, autenticación, observabilidad, CI/CD y despliegue de producción siguen por definir; véase [techContext.md](./techContext.md).
 - HubSpot, Zendesk legacy, ATS interno y Google Workspace son sistemas existentes, no integraciones implementadas por este proyecto. Tampoco hay una plataforma integrada de evaluación o métricas de producto confirmada; contexto en [CONTEXT.es.md](../CONTEXT.es.md).
 - Antes de procesar datos de candidatos, empleados, clientes o tickets se deben definir acceso, privacidad, retención y tratamiento. La landing actual no resuelve esas políticas: [restricciones de techContext.md](./techContext.md).
 - El contexto de soporte describe 48 horas de resolución media frente a un SLA de 24 horas; esa necesidad operativa sigue fuera del alcance de la landing: [CONTEXT.es.md](../CONTEXT.es.md).

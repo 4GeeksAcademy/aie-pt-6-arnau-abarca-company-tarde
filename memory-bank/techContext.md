@@ -1,6 +1,6 @@
 # Contexto técnico
 
-**Actualizado:** 2026-12-11.
+**Actualizado:** 2026-12-14.
 
 ## Stack tecnológico
 
@@ -42,6 +42,10 @@ Existe además metadata para el paquete privado `@repo/shared-types` en [package
 - La app usa `GET/POST /records`, `GET/PUT/PATCH /records/{id}` y operaciones de notas en `/records/{id}/notes`. La UI no permite eliminar candidaturas; las escrituras y limpiezas de validación se limitaron a un registro sintético propio.
 - No hay suite automatizada ni despliegue de producción confirmados; las validaciones y limitaciones observadas están en [progress.md](./progress.md) y [tasks.md de la entrega 003](../specs/003-talent-pipeline-tracker/tasks.md).
 
+### Procesamiento de candidatos
+
+[packages/automatizaciones/](../packages/automatizaciones/) contiene modelos y utilidades TypeScript para validar, filtrar, buscar, puntuar y resumir candidatos, vacantes y procesos de selección. No incluye API, persistencia ni integraciones. El paquete no tiene configurados scripts propios de build, typecheck o pruebas.
+
 ### Ejecución y verificaciones de la web
 
 Desde `uis/website/`, los comandos documentados y comprobados son:
@@ -57,6 +61,8 @@ El script `watch` está configurado, pero no se ha comprobado su recompilación 
 Las comprobaciones se realizaron con Playwright/Chromium y axe-core 4.14.0 como herramientas temporales fuera del proyecto, no como dependencias ni suite de tests versionada. Incluyen responsive, teclado, contraste, JSON-LD comparado con el briefing, zoom nativo al 200%, redistribución a 320 CSS px y revisión de red y almacenamiento. Sus resultados y limitaciones están en [README.es.md](../uis/website/README.es.md); no equivalen a certificación WCAG o de seguridad. PageSpeed Insights/Lighthouse y las evidencias de rendimiento siguen pendientes en [tasks.md](../specs/001-website-nexova/tasks.md).
 
 ## Decisiones y pautas de arquitectura
+
+La [propuesta de arquitectura](../docs/ARQUITECTURE_PROPOSAL.md) documenta un monolito modular hexagonal con FastAPI. Siguen pendientes la decisión sobre la arquitectura y la integración de las reglas TypeScript con una posible API Python, así como la correspondencia entre los modelos de selección y el contrato definitivo de Nexova.
 
 - Mantener los entregables organizados en el monorepo por responsabilidad: `uis/` para interfaces, `services/` para APIs y workers, `data/` para datasets y pipelines, `agents/` para agentes, `skills/` y `mcps/` para capacidades e integraciones, `workflows/` para orquestación, y `packages/` o `shared/` para código reutilizable.
 - Como punto de partida, preferir una API centralizada en FastAPI antes que dividir el backend en microservicios. Extraer workers separados solo cuando exista una necesidad concreta.
