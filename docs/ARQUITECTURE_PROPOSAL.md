@@ -61,6 +61,16 @@ Los módulos futuros pueden adoptar las mismas capas cuando se definan sus casos
 
 La API podría usar PostgreSQL para datos transaccionales, pero la base de datos y la propiedad de cada conjunto de datos siguen pendientes de decisión. UV gestionaría el entorno y las dependencias de Python, con versiones reproducibles mediante `uv.lock`.
 
+## Consideraciones para el procesamiento de candidatos
+
+Las utilidades existentes de [003-candidate-processing](../specs/003-candidate-processing/spec.md) modelan y procesan candidatos, vacantes y procesos de selección en TypeScript. Su alcance no incluye API, persistencia ni integraciones. Estas consideraciones complementan la arquitectura general de Nexova sin limitarla al dominio de selección:
+
+- **Modelos y contratos:** relacionar `Candidate`, `Vacancy` y `SelectionProcess` con candidato, vacante y candidatura, respectivamente. Acordar la traducción de estados, etapas, notas y fechas al contrato de Nexova y al tracker; sus modelos y valores no son automáticamente equivalentes.
+- **Scoring y ranking:** las reglas de puntuación implementadas son deterministas, no usan IA y se describen en los [requisitos de dominio](./domain-models-requirements.md). Antes de utilizarlas operativamente, definir cómo versionarlas y registrar la información necesaria para explicar los resultados. El ranking debe apoyar la revisión humana, no suponerse una decisión automática de contratación.
+- **Integración entre lenguajes:** las utilidades son TypeScript y la API propuesta sería Python. Queda por decidir cómo reutilizar o trasladar las reglas sin crear implementaciones divergentes; todavía no existe esa integración.
+- **Validación y privacidad:** validar los datos en los límites del sistema antes de procesarlos. Los validadores existentes cubren las reglas del ejercicio y la comprobación de email es básica, no de producción. Los requisitos expresan los salarios en USD, pero queda por acordar su periodicidad y el tratamiento de otras monedas; salarios y notas requieren controles de acceso y tratamiento de datos adecuados.
+- **Métricas:** `calculateVacancyFillRate` calcula el porcentaje de procesos en `Hired` sobre el total de procesos, no necesariamente el porcentaje de vacantes cubiertas. Definir ambas métricas por separado antes de publicarlas.
+
 ## Routers, endpoints y autenticación
 
 Los routers se agruparían por dominio bajo `/api/v1`, incluidos desde `api/v1/router.py`. Los endpoints siguientes son una propuesta inicial; los permisos por rol aún deben definirse.
