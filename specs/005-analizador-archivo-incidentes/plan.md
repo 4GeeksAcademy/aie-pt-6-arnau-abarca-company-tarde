@@ -10,7 +10,7 @@
 
 Implementar primero una utilidad de consola local para analizar incidencias, con lógica organizada de forma que pueda reutilizarse en una futura API. El backend y el frontend quedan fuera de esta entrega, al igual que las integraciones externas y el cálculo de cumplimiento del SLA.
 
-Se propone utilizar Python y su biblioteca estándar para leer y generar CSV, sin dependencias adicionales. La ubicación propuesta sigue la organización de datos y pipelines descrita en el README general del repositorio.
+Se propone utilizar Python y su biblioteca estándar para leer y generar CSV, sin dependencias adicionales. El código y su README se han trasladado a `scripts/incidents-analysis/` porque Copilot no podía acceder a la carpeta original. El CSV de referencia conserva su ubicación actual.
 
 ## 2. Archivos y ubicaciones previstos
 
@@ -18,8 +18,8 @@ Las rutas son relativas a la raíz del repositorio y describen trabajo futuro, s
 
 | Ruta                                                           | Función                                                                                              |
 | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `data/pipelines/incidents-analysis/analyze.py`                 | Punto de entrada de consola y funciones de lectura, validación, cálculo, presentación y exportación. |
-| `data/pipelines/incidents-analysis/README.es.md`               | Requisitos, ejecución, formato de entrada y precauciones de privacidad del pipeline.                 |
+| `scripts/incidents-analysis/analyze.py`                        | Punto de entrada y ubicación prevista de las funciones de lectura, validación, cálculo, presentación y exportación. |
+| `scripts/incidents-analysis/README.es.md`                      | Documentación de ejecución y privacidad. |
 | `specs/005-analizador-archivo-incidentes/spec.md`              | Especificación funcional existente.                                                                  |
 | `specs/005-analizador-archivo-incidentes/CONTEXT.md`           | Briefing existente.                                                                                  |
 | `specs/005-analizador-archivo-incidentes/incidents-nexova.csv` | Archivo de referencia existente; no modificar ni compartir.                                          |
@@ -71,5 +71,5 @@ La referencia al principio del briefing menciona 1.000 filas, mientras que sus r
 
 - Se ha confirmado la regla de email explícita en el briefing: presencia de `@`.
 - Se han confirmado las reglas de identificación, fecha, estado y duplicados y el tratamiento de repeticiones definidos en el spec.
-- El README de `data/pipelines/` está excluido del acceso de Copilot. Se ha autorizado utilizar como alternativa la organización descrita en el README general, sin afirmar que se hayan contrastado las convenciones específicas.
+- El código y el README están en `scripts/incidents-analysis/` y son accesibles a Copilot. El script en su ubicación original permanece preparado en Git; preservar ese estado hasta que se decida cómo gestionar el traslado en el índice.
 - No se ha inspeccionado el contenido del CSV ni se han ejecutado pruebas como parte de este plan.

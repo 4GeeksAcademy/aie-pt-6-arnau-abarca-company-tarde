@@ -12,19 +12,19 @@
 - [x] 1.2. Comprobar la ubicación propuesta. El README de `data/pipelines/` está excluido del acceso de Copilot; se ha autorizado utilizar la guía general como alternativa, sin contrastar sus convenciones específicas.
 - [x] 1.3. Crear `data/pipelines/incidents-analysis/` y comprobar que el CSV de referencia permanece en su ubicación original sin modificaciones.
 - [x] 1.4. Crear el README del pipeline con propósito, versión de Python utilizada, ejecución, formato de entrada y precauciones de privacidad.
-- [ ] 1.5. Comprobar que la ejecución documentada recibe la ruta del CSV y no exige dependencias externas.
+- [x] 1.5. Trasladar el script y el README a `scripts/incidents-analysis/`, comprobar el acceso y actualizar la ruta de ejecución del README. Mantener el CSV en su ubicación original y preservar el estado preparado en Git hasta decidir cómo gestionar el traslado.
 
 ## Fase 2: Lectura y validación
 
-- [ ] 2.1. Crear `analyze.py` como punto de entrada que acepta una única ruta y rechaza argumentos incorrectos con mensaje genérico y salida distinta de cero.
-- [ ] 2.2. Leer el CSV con UTF-8, encabezado y separador coma; distinguir las columnas obligatorias de `satisfaction_score`, que puede faltar.
-- [ ] 2.3. Comprobar con archivos sintéticos la lectura válida y los errores de fichero inaccesible, codificación inválida, CSV malformado y columnas obligatorias ausentes, sin generar resultados parciales.
-- [ ] 2.4. Normalizar espacios externos y validar `ticket_id`, fecha y duplicados conforme al spec y a las decisiones confirmadas en 1.1.
-- [ ] 2.5. Validar `client_company`, `category` y `description`; comprobar cada regla con datos sintéticos válidos e inválidos.
-- [ ] 2.6. Validar `agent_id`, `status` y `customer_email`; comprobar cada regla sin mostrar valores individuales.
-- [ ] 2.7. Validar que la puntuación sea entera entre 1 y 5 cuando exista y sea obligatoria para `CLOSED`; comprobar valores vacíos, no numéricos y fuera de rango.
-- [ ] 2.8. Contar una sola vez cada fila inválida y una vez cada motivo incumplido; comprobar una fila sintética con varios errores.
-- [ ] 2.9. Comprobar que los mensajes de lectura y validación no reproducen rutas, filas, correos ni otros valores de entrada.
+- [x] 2.1. Crear `analyze.py` como punto de entrada que acepta una única ruta y rechaza argumentos incorrectos con mensaje genérico y salida distinta de cero.
+- [x] 2.2. Leer el CSV con UTF-8, encabezado y separador coma; distinguir las columnas obligatorias de `satisfaction_score`, que puede faltar.
+- [x] 2.3. Comprobar con archivos sintéticos la lectura válida y los errores de fichero inaccesible, codificación inválida, CSV malformado y columnas obligatorias ausentes, sin generar resultados parciales.
+- [x] 2.4. Normalizar espacios externos y validar `ticket_id`, fecha y duplicados conforme al spec y a las decisiones confirmadas en 1.1.
+- [x] 2.5. Validar `client_company`, `category` y `description`; comprobar cada regla con datos sintéticos válidos e inválidos.
+- [x] 2.6. Validar `agent_id`, `status` y `customer_email`; comprobar cada regla sin mostrar valores individuales.
+- [x] 2.7. Validar que la puntuación sea entera entre 1 y 5 cuando exista y sea obligatoria para `CLOSED`; comprobar valores vacíos, no numéricos y fuera de rango.
+- [x] 2.8. Contar una sola vez cada fila inválida y una vez cada motivo incumplido; comprobar una fila sintética con varios errores.
+- [x] 2.9. Comprobar que los mensajes de lectura y validación no reproducen rutas, filas, correos ni otros valores de entrada.
 
 ## Fase 3: Cálculo y presentación
 
@@ -52,6 +52,7 @@
 - [ ] 5.4. Comparar los 56 tickets cerrados puntuados, la distribución de puntuaciones y la media esperada de 3,84.
 - [ ] 5.5. Comunicar cualquier diferencia entre los datos observados y el briefing, incluida la mención inicial de 1.000 filas; no alterar los cálculos para forzar coincidencias.
 - [ ] 5.6. Documentar en el README las verificaciones realmente ejecutadas y sus límites, sin incluir datos sensibles. Revisar el diff y confirmar que no se modificaron los archivos originales.
+- [ ] 5.7. Comprobar que la ejecución documentada recibe la ruta del CSV y no exige dependencias externas. Esta comprobación se ha trasladado de la fase 1 para realizarla cuando exista el script completo.
 
 ## Fuera de alcance
 
