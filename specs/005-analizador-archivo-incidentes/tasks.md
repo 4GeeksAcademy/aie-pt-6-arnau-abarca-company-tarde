@@ -28,12 +28,12 @@
 
 ## Fase 3: Cálculo y presentación
 
-- [ ] 3.1. Calcular los totales de filas, registros válidos e inválidos y motivos de invalidación, incluyendo motivos con cero casos.
-- [ ] 3.2. Calcular cantidades y porcentajes por categoría y por estado usando solo registros válidos; comprobar el denominador y el redondeo a un decimal.
-- [ ] 3.3. Calcular el número de tickets cerrados puntuados, la distribución de puntuaciones y la media con dos decimales; comprobar que no intervienen filas inválidas ni otros estados.
-- [ ] 3.4. Comprobar con datos sintéticos que los porcentajes sin registros válidos y la media sin cerrados puntuados aparecen como no disponibles.
-- [ ] 3.5. Mostrar el resumen con títulos, separadores y etiquetas claras; comprobar que incluye todos los totales y desgloses requeridos.
-- [ ] 3.6. Comprobar que las funciones de análisis pueden usarse sin pedir entrada interactiva ni imprimir resultados automáticamente.
+- [x] 3.1. Calcular los totales de filas, registros válidos e inválidos y motivos de invalidación, incluyendo motivos con cero casos.
+- [x] 3.2. Calcular cantidades y porcentajes por categoría y por estado usando solo registros válidos; comprobar el denominador y el redondeo a un decimal.
+- [x] 3.3. Calcular el número de tickets cerrados puntuados, la distribución de puntuaciones y la media con dos decimales; comprobar que no intervienen filas inválidas ni otros estados.
+- [x] 3.4. Comprobar con datos sintéticos que los porcentajes sin registros válidos y la media sin cerrados puntuados aparecen como no disponibles.
+- [x] 3.5. Mostrar el resumen con títulos, separadores y etiquetas claras; comprobar que incluye todos los totales y desgloses requeridos.
+- [x] 3.6. Comprobar que las funciones de análisis pueden usarse sin pedir entrada interactiva ni imprimir resultados automáticamente.
 
 ## Fase 4: Exportación y privacidad
 
