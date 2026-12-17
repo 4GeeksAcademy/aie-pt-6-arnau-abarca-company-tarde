@@ -1,0 +1,38 @@
+metric,value
+total_records,100
+valid_records,96
+invalid_records,4
+invalid_reason:ID de ticket inválido,0
+invalid_reason:ID de ticket duplicado,0
+invalid_reason:Fecha inválida,0
+invalid_reason:Empresa ausente,1
+invalid_reason:Categoría inválida o ausente,1
+invalid_reason:Descripción inválida,0
+invalid_reason:Agente inválido,0
+invalid_reason:Estado inválido,0
+invalid_reason:Email inválido o ausente,1
+invalid_reason:Ticket cerrado sin puntuación,1
+invalid_reason:Puntuación inválida,0
+category:TECHNICAL:count,28
+category:TECHNICAL:percentage,29.2
+category:BILLING:count,18
+category:BILLING:percentage,18.8
+category:ACCESS:count,21
+category:ACCESS:percentage,21.9
+category:HR_QUERY:count,17
+category:HR_QUERY:percentage,17.7
+category:COMPLAINT:count,12
+category:COMPLAINT:percentage,12.5
+status:OPEN:count,27
+status:OPEN:percentage,28.1
+status:CLOSED:count,56
+status:CLOSED:percentage,58.3
+status:DISCARDED:count,13
+status:DISCARDED:percentage,13.5
+scored_closed_tickets,56
+score:1:count,2
+score:2:count,5
+score:3:count,10
+score:4:count,22
+score:5:count,17
+average_score,3.84

@@ -1,6 +1,7 @@
 import csv
 import re
 import sys
+from pathlib import Path
 from collections import Counter
 from dataclasses import dataclass
 from datetime import date
@@ -186,6 +187,81 @@ def print_summary(analysis: Analysis) -> None:
     print("=" * 60)
 
 
+def metric_rows(analysis: Analysis) -> list[list[str]]:
+    rows = [
+        ["total_records", str(analysis.total_records)],
+        ["valid_records", str(analysis.valid_records)],
+        ["invalid_records", str(analysis.invalid_records)],
+    ]
+    for reason, label in INVALID_REASONS.items():
+        rows.append([f"invalid_reason:{label}", str(analysis.invalid_reasons[reason])])
+    for category, count in analysis.categories.items():
+        rows.append([f"category:{category}:count", str(count)])
+        percentage = analysis.category_percentages[category]
+        rows.append([f"category:{category}:percentage", "" if percentage is None else str(percentage)])
+    for status, count in analysis.statuses.items():
+        rows.append([f"status:{status}:count", str(count)])
+        percentage = analysis.status_percentages[status]
+        rows.append([f"status:{status}:percentage", "" if percentage is None else str(percentage)])
+    rows.append(["scored_closed_tickets", str(analysis.scored_tickets)])
+    for score, count in analysis.score_distribution.items():
+        rows.append([f"score:{score}:count", str(count)])
+    rows.append(["average_score", "" if analysis.average_score is None else str(analysis.average_score)])
+    return rows
+
+
+def ask_overwrite() -> bool:
+    while True:
+        try:
+            answer = input("results.csv ya existe. ¿Sobrescribir? [s / n]: ").strip().lower()
+        except EOFError:
+            return False
+        if answer in {"s", "n"}:
+            return answer == "s"
+        print("Introduce s para sobrescribir o n para cancelar.")
+
+
+def export_results(analysis: Analysis, output_path: str = "results.csv", source_path: str | None = None) -> bool:
+    destination_path = Path(output_path)
+    if source_path:
+        source = Path(source_path)
+        try:
+            if destination_path.resolve() == source.resolve():
+                print("Error: no se puede sobrescribir el archivo de entrada.", file=sys.stderr)
+                return False
+            if destination_path.exists() and source.exists() and destination_path.samefile(source):
+                print("Error: no se puede sobrescribir el archivo de entrada.", file=sys.stderr)
+                return False
+        except (OSError, RuntimeError):
+            print("Error: no se pudo validar el destino de exportación.", file=sys.stderr)
+            return False
+    if destination_path.exists() and not ask_overwrite():
+        print("Exportación cancelada.")
+        return False
+    rows = metric_rows(analysis)
+    try:
+        with open(output_path, "w", encoding="utf-8", newline="") as destination:
+            writer = csv.writer(destination)
+            writer.writerow(["metric", "value"])
+            writer.writerows(rows)
+    except (OSError, UnicodeError, csv.Error):
+        print("Error: no se pudo exportar el archivo CSV.", file=sys.stderr)
+        return False
+    print("Resultados exportados correctamente.")
+    return True
+
+
+def ask_export() -> bool:
+    while True:
+        try:
+            answer = input("¿Deseas exportar los resultados a CSV? [s / n]: ").strip().lower()
+        except EOFError:
+            return False
+        if answer in {"s", "n"}:
+            return answer == "s"
+        print("Introduce s para exportar o n para finalizar.")
+
+
 def main(arguments: list[str]) -> int:
     if len(arguments) != 1:
         print("Error: proporciona una ruta de archivo CSV.", file=sys.stderr)
@@ -196,6 +272,8 @@ def main(arguments: list[str]) -> int:
         print("Error: no se pudo leer un CSV válido.", file=sys.stderr)
         return 1
     print_summary(analysis)
+    if ask_export():
+        export_results(analysis, source_path=arguments[0])
     return 0
 
 

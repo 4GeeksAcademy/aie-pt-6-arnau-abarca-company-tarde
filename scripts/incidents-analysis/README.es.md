@@ -1,15 +1,15 @@
 # Análisis de incidencias
 
-Utilidad local prevista para validar un CSV de incidencias de Nexova y resumir sus métricas agregadas. El script todavía no está implementado.
+Utilidad local para validar un CSV de incidencias de Nexova y resumir sus métricas agregadas.
 
 ## Requisitos
 
-- Python 3; la versión disponible durante la preparación es 3.12.15. La ejecución del script aún no se ha verificado.
-- Se prevé utilizar únicamente la biblioteca estándar de Python, sin dependencias externas.
+- Python 3; la versión disponible durante la preparación y validación es 3.12.15.
+- Utiliza únicamente la biblioteca estándar de Python, sin dependencias externas.
 
 ## Ejecución prevista
 
-Desde la raíz del repositorio, una vez implementado el script:
+Desde la raíz del repositorio:
 
 ```bash
 python3 scripts/incidents-analysis/analyze.py specs/005-analizador-archivo-incidentes/incidents-nexova.csv
@@ -25,4 +25,6 @@ El CSV puede contener correos y otros datos sensibles. No modificarlo ni compart
 
 ## Estado de verificación
 
-No se ha ejecutado ni validado el script o el CSV de referencia. Los resultados esperados figuran en la especificación y están pendientes de comprobación.
+El script se ejecutó localmente con el CSV de referencia sin exportación. Los resultados coinciden exactamente con la especificación: 100 filas, 96 válidas y 4 inválidas; las categorías, estados, distribuciones de satisfacción y media 3,84 fueron comprobados. El archivo de entrada no se modificó.
+
+La ejecución no fue enviada a herramientas externas. Las comprobaciones sintéticas cubrieron errores de lectura, validación, exportación y privacidad. No se verificó un despliegue ni la integración con backend o frontend.

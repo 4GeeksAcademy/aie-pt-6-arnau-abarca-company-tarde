@@ -37,22 +37,22 @@
 
 ## Fase 4: Exportación y privacidad
 
-- [ ] 4.1. Preguntar `¿Deseas exportar los resultados a CSV? [s / n]`; comprobar las respuestas `s`, `n`, una opción inválida y la falta de entrada.
-- [ ] 4.2. Exportar `results.csv` al directorio de trabajo con encabezados `metric,value`, etiquetas fijas y una métrica agregada por fila; dejar vacíos los valores no disponibles.
-- [ ] 4.3. Solicitar confirmación antes de sobrescribir una salida existente; comprobar tanto la aceptación como la cancelación.
-- [ ] 4.4. Impedir que la exportación sobrescriba el fichero de entrada y comprobar también rutas equivalentes al mismo archivo.
-- [ ] 4.5. Comprobar el fallo de escritura con un destino no permitido y verificar que no se anuncia una exportación satisfactoria.
-- [ ] 4.6. Revisar consola, errores y CSV exportado con datos sintéticos para confirmar que no contienen correos ni otros valores individuales.
+- [x] 4.1. Preguntar `¿Deseas exportar los resultados a CSV? [s / n]`; comprobar las respuestas `s`, `n`, una opción inválida y la falta de entrada.
+- [x] 4.2. Exportar `results.csv` al directorio de trabajo con encabezados `metric,value`, etiquetas fijas y una métrica agregada por fila; dejar vacíos los valores no disponibles.
+- [x] 4.3. Solicitar confirmación antes de sobrescribir una salida existente; comprobar tanto la aceptación como la cancelación.
+- [x] 4.4. Impedir que la exportación sobrescriba el fichero de entrada y comprobar también rutas equivalentes al mismo archivo.
+- [x] 4.5. Comprobar el fallo de escritura con un destino no permitido y verificar que no se anuncia una exportación satisfactoria.
+- [x] 4.6. Revisar consola, errores y CSV exportado con datos sintéticos para confirmar que no contienen correos ni otros valores individuales.
 
 ## Fase 5: Verificación de aceptación
 
-- [ ] 5.1. Ejecutar localmente el script con el CSV de referencia, sin mostrar ni enviar sus registros o correos a herramientas externas.
-- [ ] 5.2. Comparar los totales observados con los esperados: 100 filas, 96 válidas y 4 inválidas; comprobar los cuatro motivos indicados en el spec.
-- [ ] 5.3. Comparar los recuentos y porcentajes por categoría y estado con el briefing.
-- [ ] 5.4. Comparar los 56 tickets cerrados puntuados, la distribución de puntuaciones y la media esperada de 3,84.
-- [ ] 5.5. Comunicar cualquier diferencia entre los datos observados y el briefing, incluida la mención inicial de 1.000 filas; no alterar los cálculos para forzar coincidencias.
-- [ ] 5.6. Documentar en el README las verificaciones realmente ejecutadas y sus límites, sin incluir datos sensibles. Revisar el diff y confirmar que no se modificaron los archivos originales.
-- [ ] 5.7. Comprobar que la ejecución documentada recibe la ruta del CSV y no exige dependencias externas. Esta comprobación se ha trasladado de la fase 1 para realizarla cuando exista el script completo.
+- [x] 5.1. Ejecutar localmente el script con el CSV de referencia, sin mostrar ni enviar sus registros o correos a herramientas externas.
+- [x] 5.2. Comparar los totales observados con los esperados: 100 filas, 96 válidas y 4 inválidas; comprobar los cuatro motivos indicados en el spec.
+- [x] 5.3. Comparar los recuentos y porcentajes por categoría y estado con el briefing.
+- [x] 5.4. Comparar los 56 tickets cerrados puntuados, la distribución de puntuaciones y la media esperada de 3,84.
+- [x] 5.5. Comunicar cualquier diferencia entre los datos observados y el briefing, incluida la mención inicial de 1.000 filas; no se encontraron diferencias en los 100 registros observados ni se alteraron cálculos.
+- [x] 5.6. Documentar en el README las verificaciones realmente ejecutadas y sus límites, sin incluir datos sensibles. Revisar el diff y confirmar que no se modificaron los archivos originales.
+- [x] 5.7. Comprobar que la ejecución documentada recibe la ruta del CSV y no exige dependencias externas. Esta comprobación se ha trasladado de la fase 1 para realizarla cuando exista el script completo.
 
 ## Fuera de alcance
 
