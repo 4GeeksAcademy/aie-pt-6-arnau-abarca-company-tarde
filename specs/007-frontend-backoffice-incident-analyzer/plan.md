@@ -19,26 +19,26 @@ No se implementará backend propio, persistencia, autenticación, IA, base de da
 
 Las rutas son relativas a la raíz del repositorio.
 
-| Ruta | Función |
-| --- | --- |
-| `uis/backoffice/package.json` | Scripts y dependencias de Next.js, React, TypeScript y Tailwind. |
-| `uis/backoffice/app/layout.tsx` | Shell y metadatos generales del backoffice. |
-| `uis/backoffice/app/globals.css` | Tokens visuales, Tailwind y estilos globales. |
-| `uis/backoffice/app/page.tsx` | Redirección o página inicial hacia `/incidents/analyze`. |
-| `uis/backoffice/app/incidents/analyze/page.tsx` | Vista principal de carga y resultados. |
-| `uis/backoffice/components/layout/AppShell.tsx` | Cabecera, navegación y composición interna. |
-| `uis/backoffice/components/incidents/IncidentUploader.tsx` | Selector, drag-and-drop y validación local del CSV. |
-| `uis/backoffice/components/incidents/AnalysisSummary.tsx` | Totales de registros válidos e inválidos. |
-| `uis/backoffice/components/incidents/InvalidReasons.tsx` | Motivos activados y cantidades. |
-| `uis/backoffice/components/incidents/CategoryBreakdown.tsx` | Categorías y porcentajes. |
-| `uis/backoffice/components/incidents/StatusBreakdown.tsx` | Estados y porcentajes. |
-| `uis/backoffice/components/incidents/SatisfactionIndex.tsx` | Media y distribución de puntuaciones. |
-| `uis/backoffice/components/ui/AsyncState.tsx` | Estados pendientes, vacíos y errores. |
-| `uis/backoffice/lib/api-client.ts` | URL base, fetch y manejo seguro de respuestas HTTP. |
-| `uis/backoffice/lib/incident-api.ts` | Adaptadores de POST multipart y GET de exportación. |
-| `uis/backoffice/types/incidents.ts` | Tipos TypeScript derivados del contrato de API. |
-| `uis/backoffice/README.es.md` | Instalación, ejecución y configuración local. |
-| `specs/007-frontend-backoffice-incident-analyzer/tasks.md` | Tareas futuras de implementación y validación. |
+| Ruta                                                        | Función                                                          |
+| ----------------------------------------------------------- | ---------------------------------------------------------------- |
+| `uis/backoffice/package.json`                               | Scripts y dependencias de Next.js, React, TypeScript y Tailwind. |
+| `uis/backoffice/app/layout.tsx`                             | Shell y metadatos generales del backoffice.                      |
+| `uis/backoffice/app/globals.css`                            | Tokens visuales, Tailwind y estilos globales.                    |
+| `uis/backoffice/app/page.tsx`                               | Redirección o página inicial hacia `/incidents/analyze`.         |
+| `uis/backoffice/app/incidents/analyze/page.tsx`             | Vista principal de carga y resultados.                           |
+| `uis/backoffice/components/layout/AppShell.tsx`             | Cabecera, navegación y composición interna.                      |
+| `uis/backoffice/components/incidents/IncidentUploader.tsx`  | Selector, drag-and-drop y validación local del CSV.              |
+| `uis/backoffice/components/incidents/AnalysisSummary.tsx`   | Totales de registros válidos e inválidos.                        |
+| `uis/backoffice/components/incidents/InvalidReasons.tsx`    | Motivos activados y cantidades.                                  |
+| `uis/backoffice/components/incidents/CategoryBreakdown.tsx` | Categorías y porcentajes.                                        |
+| `uis/backoffice/components/incidents/StatusBreakdown.tsx`   | Estados y porcentajes.                                           |
+| `uis/backoffice/components/incidents/SatisfactionIndex.tsx` | Media y distribución de puntuaciones.                            |
+| `uis/backoffice/components/ui/AsyncState.tsx`               | Estados pendientes, vacíos y errores.                            |
+| `uis/backoffice/lib/api-client.ts`                          | URL base, fetch y manejo seguro de respuestas HTTP.              |
+| `uis/backoffice/lib/incident-api.ts`                        | Adaptadores de POST multipart y GET de exportación.              |
+| `uis/backoffice/types/incidents.ts`                         | Tipos TypeScript derivados del contrato de API.                  |
+| `uis/backoffice/README.es.md`                               | Instalación, ejecución y configuración local.                    |
+| `specs/007-frontend-backoffice-incident-analyzer/tasks.md`  | Tareas futuras de implementación y validación.                   |
 
 ## 3. Fases de implementación
 

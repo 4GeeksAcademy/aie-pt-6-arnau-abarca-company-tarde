@@ -8,12 +8,12 @@
 
 ## Fase 1: Crear la base Next.js
 
-- [ ] 1.1. Crear `uis/backoffice/` como proyecto Next.js App Router independiente.
-- [ ] 1.2. Configurar React, TypeScript y Tailwind con versiones compatibles del monorepo.
-- [ ] 1.3. Crear scripts `dev`, `build`, `start` y `lint` en `package.json`.
-- [ ] 1.4. Crear `app/layout.tsx`, `app/page.tsx` y `app/globals.css`.
-- [ ] 1.5. Comprobar que la aplicación arranca y responde en su puerto local.
-- [ ] 1.6. Ejecutar lint y build base sin identificar errores ni advertencias bloqueantes.
+- [x] 1.1. Crear `uis/backoffice/` como proyecto Next.js App Router independiente.
+- [x] 1.2. Configurar React, TypeScript y Tailwind con versiones compatibles del monorepo.
+- [x] 1.3. Crear scripts `dev`, `build`, `start` y `lint` en `package.json`.
+- [x] 1.4. Crear `app/layout.tsx`, `app/page.tsx` y `app/globals.css`.
+- [x] 1.5. Comprobar que la aplicación arranca y responde en su puerto local.
+- [x] 1.6. Ejecutar lint y build base sin identificar errores ni advertencias bloqueantes.
 
 ## Fase 2: Diseño base y navegación
 
