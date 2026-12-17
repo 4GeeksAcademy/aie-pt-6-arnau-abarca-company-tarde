@@ -16,15 +16,15 @@ Se propone utilizar Python y su biblioteca estándar para leer y generar CSV, si
 
 Las rutas son relativas a la raíz del repositorio y describen trabajo futuro, salvo los documentos y el CSV ya existentes.
 
-| Ruta                                                           | Función                                                                                              |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Ruta                                                           | Función                                                                                                             |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `scripts/incidents-analysis/analyze.py`                        | Punto de entrada y ubicación prevista de las funciones de lectura, validación, cálculo, presentación y exportación. |
-| `scripts/incidents-analysis/README.es.md`                      | Documentación de ejecución y privacidad. |
-| `specs/005-analizador-archivo-incidentes/spec.md`              | Especificación funcional existente.                                                                  |
-| `specs/005-analizador-archivo-incidentes/CONTEXT.md`           | Briefing existente.                                                                                  |
-| `specs/005-analizador-archivo-incidentes/incidents-nexova.csv` | Archivo de referencia existente; no modificar ni compartir.                                          |
-| `specs/005-analizador-archivo-incidentes/plan.md`              | Este plan.                                                                                           |
-| `results.csv`                                                  | Salida opcional en el directorio de trabajo desde el que se ejecute el script; no es código fuente.  |
+| `scripts/incidents-analysis/README.es.md`                      | Documentación de ejecución y privacidad.                                                                            |
+| `specs/005-analizador-archivo-incidentes/spec.md`              | Especificación funcional existente.                                                                                 |
+| `specs/005-analizador-archivo-incidentes/CONTEXT.md`           | Briefing existente.                                                                                                 |
+| `specs/005-analizador-archivo-incidentes/incidents-nexova.csv` | Archivo de referencia existente; no modificar ni compartir.                                                         |
+| `specs/005-analizador-archivo-incidentes/plan.md`              | Este plan.                                                                                                          |
+| `results.csv`                                                  | Salida opcional en el directorio de trabajo desde el que se ejecute el script; no es código fuente.                 |
 
 No se prevén archivos de tests ni archivos de dependencias para esta entrega. Las comprobaciones con datos sintéticos serán locales y no modificarán los datos originales.
 

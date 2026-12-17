@@ -1,6 +1,6 @@
 # Progreso del proyecto
 
-**Actualizado:** 2026-12-14.
+**Actualizado:** 2026-12-17.
 
 ## Estado actual del desarrollo
 
@@ -25,6 +25,14 @@
 - **Procesamiento de candidatos — hito 003:** implementados los modelos y utilidades TypeScript de selección en [packages/automatizaciones/](../packages/automatizaciones/). Las tareas de la [especificación](../specs/003-candidate-processing/tasks.md) figuran completadas; el paquete no dispone de runner de pruebas ni typecheck configurado.
 - **Propuesta de arquitectura:** documentada una [propuesta transversal para Nexova](../docs/ARQUITECTURE_PROPOSAL.md), con consideraciones específicas sobre modelos, scoring determinista, validación, privacidad y métricas de selección. La propuesta no acredita la implementación del backend ni de las integraciones.
 
+### Analizador de incidencias — hito 005 (actualizado 2026-12-17)
+
+- Implementado el analizador local en [scripts/incidents-analysis/analyze.py](../scripts/incidents-analysis/analyze.py), con [README.es.md](../scripts/incidents-analysis/README.es.md), reglas de validación, resumen por consola y exportación agregada a `results.csv`.
+- La ejecución con el CSV de referencia confirmó 100 registros, 96 válidos y 4 inválidos. También confirmó las categorías, estados, distribución de satisfacción y media `3.84` esperadas por [CONTEXT.md](../specs/005-analizador-archivo-incidentes/CONTEXT.md).
+- La comprobación no mostró ni exportó correos ni valores individuales. La implementación usa Python 3.12.15 y la biblioteca estándar, sin dependencias externas.
+- Las fases 1–5 están documentadas como completadas en [tasks.md](../specs/005-analizador-archivo-incidentes/tasks.md). Backend y frontend siguen fuera de esta entrega.
+- Existe una propuesta separada para exponer el analizador mediante FastAPI en [spec.md de la entrega 006](../specs/006-backend-incident-analyzer/spec.md); no acredita una API implementada.
+
 ## Validaciones realizadas
 
 Los resultados y sus límites están documentados en [README.es.md de la web](../uis/website/README.es.md):
@@ -44,7 +52,7 @@ Los resultados y sus límites están documentados en [README.es.md de la web](..
 - En el intento documentado del 2026-10-23, PageSpeed Insights respondió HTTP 429 por cuota agotada. Lighthouse 13.5.0 no obtuvo un informe: Chromium no arrancó; la inspección del entorno identificó la dependencia de sistema `libglib-2.0.so.0` ausente. No se instaló software del sistema y no existe puntuación ni captura de rendimiento válida. Consultar [README.es.md de la web](../uis/website/README.es.md) y [matriz de aceptación](../uis/website/docs/acceptance.md).
 - La integración del formulario permanece bloqueada por su entrega independiente. La referencia al mercado latinoamericano sigue pendiente de aclaración; no se deben inventar sedes ni publicar direcciones exactas sin confirmar, según [AGENTS.md](../AGENTS.md).
 - La investigación de keyword objetivo y la discrepancia entre «más de 10 años» en el hero y «15 años» en otras partes siguen pendientes de decisión de contenido. No se modificaron textos comerciales por la actualización de canonical.
-- El stack implementado incluye la web estática, el frontend del tracker y las utilidades TypeScript de selección. Persistencia propia, IA, autenticación, observabilidad, CI/CD y despliegue de producción siguen por definir; véase [techContext.md](./techContext.md).
+- El stack implementado incluye la web estática, el frontend del tracker, las utilidades TypeScript de selección y el analizador local de incidencias. Persistencia propia, IA, autenticación, observabilidad, CI/CD y despliegue de producción siguen por definir; véase [techContext.md](./techContext.md).
 - HubSpot, Zendesk legacy, ATS interno y Google Workspace son sistemas existentes, no integraciones implementadas por este proyecto. Tampoco hay una plataforma integrada de evaluación o métricas de producto confirmada; contexto en [CONTEXT.es.md](../CONTEXT.es.md).
 - Antes de procesar datos de candidatos, empleados, clientes o tickets se deben definir acceso, privacidad, retención y tratamiento. La landing actual no resuelve esas políticas: [restricciones de techContext.md](./techContext.md).
 - El contexto de soporte describe 48 horas de resolución media frente a un SLA de 24 horas; esa necesidad operativa sigue fuera del alcance de la landing: [CONTEXT.es.md](../CONTEXT.es.md).
@@ -54,3 +62,4 @@ Los resultados y sus límites están documentados en [README.es.md de la web](..
 1. Al retomar el formulario, reanudar por la tarea 4.2 con comprobaciones de navegador, en pasos guiados. No marcar tareas 4.2–4.9 ni cerrar la matriz hasta contar con evidencia real; si el usuario no puede probarlas, mantenerlas pendientes.
 2. Mantener aparte la fase 4 de la landing: rendimiento y evidencias de despliegue siguen pendientes según [tasks.md](../specs/001-website-nexova/tasks.md).
 3. Para futuros servicios y automatizaciones, acordar arquitectura y reglas de datos antes de integrar sistemas, manteniendo las decisiones pendientes de [techContext.md](./techContext.md).
+4. Implementar después la API propuesta en [spec.md de la entrega 006](../specs/006-backend-incident-analyzer/spec.md), reutilizando las reglas verificadas del analizador 005 y probando sus endpoints con Postman antes del frontend.

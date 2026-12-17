@@ -1,6 +1,6 @@
 # Contexto técnico
 
-**Actualizado:** 2026-12-14.
+**Actualizado:** 2026-12-17.
 
 ## Stack tecnológico
 
@@ -19,7 +19,7 @@ El monorepo contiene la landing estática y una página independiente de registr
 
 | Componente de la web  | Implementación y fuente                                                                                                                                                                                                                                                                        |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Documento público     | HTML5 semántico en español, metadatos, canonical y JSON-LD `Organization`: [index.html](../uis/website/index.html). La landing y el formulario declaran canonicals para `https://nexova.com/` y `https://nexova.com/application.html`; publicación e indexabilidad aún no confirmadas.                                                                                                                                 |
+| Documento público     | HTML5 semántico en español, metadatos, canonical y JSON-LD `Organization`: [index.html](../uis/website/index.html). La landing y el formulario declaran canonicals para `https://nexova.com/` y `https://nexova.com/application.html`; publicación e indexabilidad aún no confirmadas.         |
 | Estilos               | Tailwind CSS y CLI 4.3.0, sin framework de frontend; entrada con importación, fuente local y tokens en [styles.css](../uis/website/styles.css). Versiones y scripts en [package.json](../uis/website/package.json).                                                                            |
 | Navegación            | JavaScript nativo con menú no modal, teclado, estado ARIA, cambios de breakpoint y alternativa sin JavaScript: [navigation.js](../uis/website/navigation.js) e [index.html](../uis/website/index.html).                                                                                        |
 | Formulario de talento | HTML en `application.html` y validación/envío simulado en `validation.js`; no transmitir ni persistir datos. La evidencia y las pruebas pendientes están en [matriz del formulario](../uis/website/docs/talent-form-acceptance.md) y [tasks.md 002](../specs/002-talent-form-nexova/tasks.md). |
@@ -45,6 +45,14 @@ Existe además metadata para el paquete privado `@repo/shared-types` en [package
 ### Procesamiento de candidatos
 
 [packages/automatizaciones/](../packages/automatizaciones/) contiene modelos y utilidades TypeScript para validar, filtrar, buscar, puntuar y resumir candidatos, vacantes y procesos de selección. No incluye API, persistencia ni integraciones. El paquete no tiene configurados scripts propios de build, typecheck o pruebas.
+
+### Analizador local de incidencias
+
+- Python 3.12.15 se ha usado para comprobar el analizador de incidencias con la biblioteca estándar, sin pandas ni otras dependencias externas.
+- La entrega implementada está en [scripts/incidents-analysis/analyze.py](../scripts/incidents-analysis/analyze.py), con documentación en [README.es.md](../scripts/incidents-analysis/README.es.md).
+- El programa recibe una ruta CSV, valida registros y produce métricas agregadas por consola y en `results.csv`. No incorpora FastAPI, persistencia ni frontend.
+- Los archivos CSV de tickets pueden contener correos sensibles. El analizador no debe imprimir, registrar ni exportar direcciones individuales ni otros valores de registro.
+- La API propuesta para reutilizar esta lógica se describe en [spec.md de la entrega 006](../specs/006-backend-incident-analyzer/spec.md). Sigue pendiente de implementación.
 
 ### Ejecución y verificaciones de la web
 
