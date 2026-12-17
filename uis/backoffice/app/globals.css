@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --nexova-primary: #17324d;
+  --nexova-primary-hover: #244966;
+  --nexova-accent: #087f78;
+  --nexova-accent-hover: #066560;
+  --nexova-surface: #f5f8fa;
+  --nexova-text-primary: #17212b;
+  --nexova-text-secondary: #536473;
+  --nexova-border: #d5dfe6;
+  --nexova-error: #b42318;
+  --nexova-success: #067647;
+}
+
+@theme inline {
+  --color-nexova-primary: var(--nexova-primary);
+  --color-nexova-primary-hover: var(--nexova-primary-hover);
+  --color-nexova-accent: var(--nexova-accent);
+  --color-nexova-accent-hover: var(--nexova-accent-hover);
+  --color-nexova-surface: var(--nexova-surface);
+  --color-nexova-text-primary: var(--nexova-text-primary);
+  --color-nexova-text-secondary: var(--nexova-text-secondary);
+  --color-nexova-border: var(--nexova-border);
+  --color-nexova-error: var(--nexova-error);
+  --color-nexova-success: var(--nexova-success);
+  --font-sans: Inter, system-ui, sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--nexova-accent);
+  outline-offset: 3px;
+}
