@@ -33,7 +33,15 @@ body {
 }
 
 body {
+  margin: 0;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 :focus-visible {

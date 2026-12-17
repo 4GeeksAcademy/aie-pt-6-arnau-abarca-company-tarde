@@ -17,12 +17,12 @@
 
 ## Fase 2: Diseño base y navegación
 
-- [ ] 2.1. Crear `components/layout/AppShell.tsx` con cabecera y navegación interna.
-- [ ] 2.2. Añadir el enlace `Analisis de incidencias` a `/incidents/analyze`.
-- [ ] 2.3. Marcar visualmente la ruta activa y conservar el estado en móvil y escritorio.
-- [ ] 2.4. Definir tokens Nexova para colores, tipografía, bordes y superficies.
-- [ ] 2.5. Aplicar espaciado de 8 px y layout responsive sin hero comercial.
-- [ ] 2.6. Comprobar navegación por teclado y estado de foco visible.
+- [x] 2.1. Crear `components/layout/AppShell.tsx` con cabecera y navegación interna.
+- [x] 2.2. Añadir el enlace `Analisis de incidencias` a `/incidents/analyze`.
+- [x] 2.3. Marcar visualmente la ruta activa y conservar el estado en móvil y escritorio.
+- [x] 2.4. Definir tokens Nexova para colores, tipografía, bordes y superficies.
+- [x] 2.5. Aplicar espaciado de 8 px y layout responsive sin hero comercial.
+- [x] 2.6. Comprobar navegación por teclado y estado de foco visible.
 
 ## Fase 3: Tipos y cliente HTTP
 
