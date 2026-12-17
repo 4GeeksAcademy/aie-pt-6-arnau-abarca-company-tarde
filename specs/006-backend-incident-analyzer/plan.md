@@ -16,17 +16,17 @@ No se implementarán frontend, autenticación, persistencia permanente, trabajad
 
 Las rutas son relativas a la raíz del repositorio y describen trabajo futuro.
 
-| Ruta | Función |
-| --- | --- |
-| `services/api/app/__init__.py` | Marcar el paquete Python de la aplicación. |
-| `services/api/app/main.py` | Crear la aplicación FastAPI y registrar el router de incidencias. |
-| `services/api/app/routes/incidents.py` | Declarar POST de análisis y GET de exportación. |
-| `services/api/app/services/incident_analysis.py` | Adaptar o reutilizar lectura, validación y cálculo sin lógica HTTP. |
-| `services/api/app/schemas/incidents.py` | Definir tipos Pydantic de respuestas, métricas y errores. |
-| `services/api/README.es.md` | Documentar instalación, arranque, rutas y pruebas. |
-| `services/api/requirements.txt` | Declarar únicamente las dependencias necesarias para FastAPI, multipart y ejecución. |
-| `specs/006-backend-incident-analyzer/spec.md` | Contrato funcional de referencia. |
-| `specs/006-backend-incident-analyzer/plan.md` | Este plan. |
+| Ruta                                             | Función                                                                              |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `services/api/app/__init__.py`                   | Marcar el paquete Python de la aplicación.                                           |
+| `services/api/app/main.py`                       | Crear la aplicación FastAPI y registrar el router de incidencias.                    |
+| `services/api/app/routes/incidents.py`           | Declarar POST de análisis y GET de exportación.                                      |
+| `services/api/app/services/incident_analysis.py` | Adaptar o reutilizar lectura, validación y cálculo sin lógica HTTP.                  |
+| `services/api/app/schemas/incidents.py`          | Definir tipos Pydantic de respuestas, métricas y errores.                            |
+| `services/api/README.es.md`                      | Documentar instalación, arranque, rutas y pruebas.                                   |
+| `services/api/requirements.txt`                  | Declarar únicamente las dependencias necesarias para FastAPI, multipart y ejecución. |
+| `specs/006-backend-incident-analyzer/spec.md`    | Contrato funcional de referencia.                                                    |
+| `specs/006-backend-incident-analyzer/plan.md`    | Este plan.                                                                           |
 
 No se crearán archivos de tests ni una colección versionada de Postman salvo que el plan o el alcance futuro lo soliciten. Las verificaciones con Postman serán manuales y deberán documentarse sin datos sensibles.
 
