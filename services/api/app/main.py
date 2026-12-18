@@ -10,7 +10,11 @@ app = FastAPI(title="Nexova Incident Analyzer API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:3000", "http://localhost:3000"],
+    allow_origins=[
+        "http://127.0.0.1:3000",
+        "http://localhost:3000",
+        "https://congenial-space-goldfish-r7qvg4jg6qx3x6rj-3000.app.github.dev",
+    ],
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
