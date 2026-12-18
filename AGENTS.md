@@ -1,6 +1,6 @@
 # Instrucciones del proyecto
 
-**Actualizado:** 2026-12-14.
+**Actualizado:** 2026-12-18.
 
 Estas instrucciones se aplican a todo el monorepo. Conserva las convenciones locales de cada carpeta y limita cada tarea al alcance solicitado.
 
@@ -20,6 +20,14 @@ Antes de empezar cualquier tarea, lee estos documentos:
 Lee también el README de la carpeta o componente que vayas a modificar. Consulta `CONTEXT.es.md` y los documentos de `contexts/nexova/` cuando necesites datos o reglas del negocio. Trata las recomendaciones técnicas como propuestas hasta que una implementación o decisión documentada las confirme.
 
 Para tareas transversales, consulta también `docs/ARQUITECTURE_PROPOSAL.md` como referencia; sigue pendiente de decisión.
+
+## Analizador y datos sensibles de soporte
+
+- El analizador de incidencias puede procesar CSV locales con datos sensibles, pero no debe enviar correos ni valores individuales a herramientas externas.
+- Consola, logs, errores y CSV exportado deben mostrar métricas agregadas. No imprimir ni registrar direcciones de clientes ni otros campos individuales.
+- La API de incidentes está implementada en `services/api/` según `specs/006-backend-incident-analyzer/spec.md`. El usuario confirmó una comprobación con Postman; no atribuirle casos concretos sin evidencia ni afirmar que la API esté desplegada.
+- El backoffice de incidencias está implementado en `uis/backoffice/`. Mantén en la interfaz y la exportación solo métricas agregadas y no registres ni compartas datos individuales.
+- Para diagnosticar la conexión, comprueba que la API y el frontend estén activos, sus URL y la configuración CORS. En Codespaces, usa una URL del puerto de la API accesible desde el navegador y no supongas que una URL reenviada sea válida en otros entornos. No incluyas secretos en `NEXT_PUBLIC_API_URL`.
 
 ## Alcance y protección
 

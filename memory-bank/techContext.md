@@ -1,6 +1,6 @@
 # Contexto técnico
 
-**Actualizado:** 2026-12-14.
+**Actualizado:** 2026-12-18.
 
 ## Stack tecnológico
 
@@ -15,11 +15,11 @@ Estas herramientas forman el entorno actual de la empresa descrito en [CONTEXT.e
 
 ### Stack del proyecto
 
-El monorepo contiene la landing estática y una página independiente de registro de talento, sin backend. La landing está definida en [spec.md](../specs/001-website-nexova/spec.md); el formulario y su validación local simulada en [spec.md de la entrega 002](../specs/002-talent-form-nexova/spec.md). El header del formulario usa el mismo posicionamiento sticky (`sticky top-0 z-20`) que el de la landing. Las tareas interactivas de aceptación del formulario 4.2–4.9 siguen pendientes; no hay despliegue de producción confirmado.
+El monorepo contiene la landing estática, una página independiente de registro de talento, una API FastAPI y un backoffice para análisis de incidencias. La landing está definida en [spec.md](../specs/001-website-nexova/spec.md); el formulario y su validación local simulada en [spec.md de la entrega 002](../specs/002-talent-form-nexova/spec.md). El header del formulario usa el mismo posicionamiento sticky (`sticky top-0 z-20`) que el de la landing. Las tareas interactivas de aceptación del formulario 4.2–4.9 siguen pendientes; no hay despliegue de producción confirmado.
 
 | Componente de la web  | Implementación y fuente                                                                                                                                                                                                                                                                        |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Documento público     | HTML5 semántico en español, metadatos, canonical y JSON-LD `Organization`: [index.html](../uis/website/index.html). La landing y el formulario declaran canonicals para `https://nexova.com/` y `https://nexova.com/application.html`; publicación e indexabilidad aún no confirmadas.                                                                                                                                 |
+| Documento público     | HTML5 semántico en español, metadatos, canonical y JSON-LD `Organization`: [index.html](../uis/website/index.html). La landing y el formulario declaran canonicals para `https://nexova.com/` y `https://nexova.com/application.html`; publicación e indexabilidad aún no confirmadas.         |
 | Estilos               | Tailwind CSS y CLI 4.3.0, sin framework de frontend; entrada con importación, fuente local y tokens en [styles.css](../uis/website/styles.css). Versiones y scripts en [package.json](../uis/website/package.json).                                                                            |
 | Navegación            | JavaScript nativo con menú no modal, teclado, estado ARIA, cambios de breakpoint y alternativa sin JavaScript: [navigation.js](../uis/website/navigation.js) e [index.html](../uis/website/index.html).                                                                                        |
 | Formulario de talento | HTML en `application.html` y validación/envío simulado en `validation.js`; no transmitir ni persistir datos. La evidencia y las pruebas pendientes están en [matriz del formulario](../uis/website/docs/talent-form-acceptance.md) y [tasks.md 002](../specs/002-talent-form-nexova/tasks.md). |
@@ -30,7 +30,7 @@ La entrada Tailwind genera `assets/styles.css` minificado, excluido de Git junto
 
 **Incidencia operativa confirmada (2026-10-23):** el CSS generado puede no estar presente tras un checkout o una limpieza porque está ignorado por Git. La landing se visualiza sin sus estilos hasta ejecutar `npm run build`. Además, iniciar `http-server` desde la raíz del monorepo sirve el contenido equivocado: `/` puede mostrar un índice y las rutas relativas de la landing responden 404. Ejecutar y servir desde `uis/website/`; el diagnóstico debe comprobar el directorio, no inferir que el build o el servidor son correctos por una respuesta 200 en `/`.
 
-Existe además metadata para el paquete privado `@repo/shared-types` en [package.json del paquete compartido](../packages/shared/package.json); no implica un runner de workspace en la raíz. La guía [README.es.md](../README.es.md) recomienda **FastAPI** para una API centralizada, pero esa API no está implementada. La elección de HTML estático solo confirma el frontend de la landing; no decide el stack de futuras interfaces, base de datos, modelos de IA, autenticación o despliegue.
+Existe además metadata para el paquete privado `@repo/shared-types` en [package.json del paquete compartido](../packages/shared/package.json); no implica un runner de workspace en la raíz. La guía [README.es.md](../README.es.md) recomienda **FastAPI** para una API centralizada; el caso de incidencias ya tiene una implementación en [services/api/](../services/api/). La elección de HTML estático solo confirma el frontend de la landing; no decide el stack de futuras interfaces, base de datos, modelos de IA, autenticación o despliegue.
 
 ### Talent Pipeline Tracker (añadido 2026-12-11)
 
@@ -45,6 +45,22 @@ Existe además metadata para el paquete privado `@repo/shared-types` en [package
 ### Procesamiento de candidatos
 
 [packages/automatizaciones/](../packages/automatizaciones/) contiene modelos y utilidades TypeScript para validar, filtrar, buscar, puntuar y resumir candidatos, vacantes y procesos de selección. No incluye API, persistencia ni integraciones. El paquete no tiene configurados scripts propios de build, typecheck o pruebas.
+
+### Analizador local de incidencias
+
+- Python 3.12.15 se ha usado para comprobar el analizador de incidencias con la biblioteca estándar, sin pandas ni otras dependencias externas.
+- La entrega implementada está en [scripts/incidents-analysis/analyze.py](../scripts/incidents-analysis/analyze.py), con documentación en [README.es.md](../scripts/incidents-analysis/README.es.md).
+- El programa recibe una ruta CSV, valida registros y produce métricas agregadas por consola y en `results.csv`. No incorpora FastAPI, persistencia ni frontend.
+- Los archivos CSV de tickets pueden contener correos sensibles. El analizador no debe imprimir, registrar ni exportar direcciones individuales ni otros valores de registro.
+- La API implementada reutiliza esta lógica en [services/api/](../services/api/) y expone `POST /api/incidents/analyze` y `GET /api/incidents/results/export`. La aplicación usa FastAPI, Uvicorn y Pydantic; conserva solo el último análisis válido en memoria.
+- Las verificaciones HTTP observaron los resultados `100/96/4`, media `3.84`, respuestas de error y exportación agregada. El usuario confirmó que también se realizó la comprobación con Postman, sin detallar sus casos en esta sesión.
+
+### Backoffice de incidencias
+
+- La entrega 007 está implementada en [uis/backoffice/](../uis/backoffice/) con Next.js App Router, React, TypeScript y Tailwind CSS. Permite seleccionar o arrastrar un CSV, consultar métricas agregadas y descargar el resultado.
+- Consume la API 006 mediante `NEXT_PUBLIC_API_URL`. En Codespaces, el navegador necesita una URL accesible para el puerto reenviado de la API; `127.0.0.1` apunta al equipo del navegador, no necesariamente al Codespace. El origen del frontend debe estar permitido por CORS y puede cambiar entre entornos.
+- La comprobación manual del 2026-12-18 confirmó el análisis `100/96/4`, media `3.84`, descarga agregada, retirada y selección del archivo y rechazo de una imagen. El CSV vacío no se comprobó en esa sesión.
+- No hay autenticación, persistencia permanente ni despliegue de producción confirmado. El último análisis vive en memoria en la API y se pierde al reiniciarla.
 
 ### Ejecución y verificaciones de la web
 
