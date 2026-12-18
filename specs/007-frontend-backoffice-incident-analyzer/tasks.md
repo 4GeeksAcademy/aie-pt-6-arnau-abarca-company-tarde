@@ -2,7 +2,7 @@
 
 **Identificador:** 007-backoffice-incident-analyzer
 
-**Estado:** Pendiente de implementación y validación.
+**Estado:** Implementado; consultar el README y el registro de progreso para las comprobaciones y sus límites (2026-12-18).
 
 **Fuentes:** [spec.md](./spec.md) y [plan.md](./plan.md).
 

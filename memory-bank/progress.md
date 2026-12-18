@@ -37,7 +37,14 @@
 
 - Implementadas las fases 1–7 en `services/api/`: entorno FastAPI, esquemas Pydantic, reutilización de la lógica 005, POST `/api/incidents/analyze`, GET `/api/incidents/results/export`, errores y privacidad.
 - Comprobaciones HTTP verificadas: POST válido con `100/96/4` y media `3.84`; exportación posterior con CSV agregado; respuestas `400/422/404/500` y preservación del último análisis válido ante fallos.
-- La colección manual de Postman y su documentación final requieren observación en la herramienta; no se debe presentar esa fase como probada sin evidencia manual. Las tareas de fase 8 permanecen pendientes hasta contar con esa evidencia.
+- El usuario confirmó el 2026-12-18 que se realizó la comprobación con Postman. No detalló sus escenarios ni resultados en esta sesión; no atribuirle casos concretos sin evidencia adicional.
+
+### Backoffice de incidencias — hito 007 (actualizado 2026-12-18)
+
+- Implementado en `uis/backoffice/` con Next.js App Router. Permite cargar un CSV, mostrar métricas agregadas y descargar el último resultado de la API 006.
+- En Codespaces, el usuario observó el análisis con `100/96/4` y media `3.84`, descargó `results.csv` y confirmó que las cifras coincidían y que contenía métricas agregadas. También comprobó retirar y seleccionar de nuevo un archivo y el rechazo de una imagen.
+- La prueba de CSV vacío iniciada en esta sesión se canceló y no se completó. El [README del backoffice](../uis/backoffice/README.es.md) documenta comprobaciones anteriores de archivo vacío y otros errores, además de lint y build.
+- La URL de la API debe ser accesible desde el navegador y el origen del frontend debe estar permitido por CORS. La API solo conserva el último análisis en memoria; no hay autenticación ni despliegue confirmado.
 
 ## Validaciones realizadas
 
@@ -58,7 +65,7 @@ Los resultados y sus límites están documentados en [README.es.md de la web](..
 - En el intento documentado del 2026-10-23, PageSpeed Insights respondió HTTP 429 por cuota agotada. Lighthouse 13.5.0 no obtuvo un informe: Chromium no arrancó; la inspección del entorno identificó la dependencia de sistema `libglib-2.0.so.0` ausente. No se instaló software del sistema y no existe puntuación ni captura de rendimiento válida. Consultar [README.es.md de la web](../uis/website/README.es.md) y [matriz de aceptación](../uis/website/docs/acceptance.md).
 - La integración del formulario permanece bloqueada por su entrega independiente. La referencia al mercado latinoamericano sigue pendiente de aclaración; no se deben inventar sedes ni publicar direcciones exactas sin confirmar, según [AGENTS.md](../AGENTS.md).
 - La investigación de keyword objetivo y la discrepancia entre «más de 10 años» en el hero y «15 años» en otras partes siguen pendientes de decisión de contenido. No se modificaron textos comerciales por la actualización de canonical.
-- El stack implementado incluye la web estática, el frontend del tracker, las utilidades TypeScript de selección, el analizador local de incidencias y la API FastAPI 006. Persistencia propia, autenticación, observabilidad, CI/CD y despliegue de producción siguen por definir; véase [techContext.md](./techContext.md).
+- El stack implementado incluye la web estática, el frontend del tracker, las utilidades TypeScript de selección, el analizador local de incidencias, la API FastAPI 006 y el backoffice 007. Persistencia propia, autenticación, observabilidad, CI/CD y despliegue de producción siguen por definir; véase [techContext.md](./techContext.md).
 - HubSpot, Zendesk legacy, ATS interno y Google Workspace son sistemas existentes, no integraciones implementadas por este proyecto. Tampoco hay una plataforma integrada de evaluación o métricas de producto confirmada; contexto en [CONTEXT.es.md](../CONTEXT.es.md).
 - Antes de procesar datos de candidatos, empleados, clientes o tickets se deben definir acceso, privacidad, retención y tratamiento. La landing actual no resuelve esas políticas: [restricciones de techContext.md](./techContext.md).
 - El contexto de soporte describe 48 horas de resolución media frente a un SLA de 24 horas; esa necesidad operativa sigue fuera del alcance de la landing: [CONTEXT.es.md](../CONTEXT.es.md).
@@ -68,5 +75,5 @@ Los resultados y sus límites están documentados en [README.es.md de la web](..
 1. Al retomar el formulario, reanudar por la tarea 4.2 con comprobaciones de navegador, en pasos guiados. No marcar tareas 4.2–4.9 ni cerrar la matriz hasta contar con evidencia real; si el usuario no puede probarlas, mantenerlas pendientes.
 2. Mantener aparte la fase 4 de la landing: rendimiento y evidencias de despliegue siguen pendientes según [tasks.md](../specs/001-website-nexova/tasks.md).
 3. Para futuros servicios y automatizaciones, acordar arquitectura y reglas de datos antes de integrar sistemas, manteniendo las decisiones pendientes de [techContext.md](./techContext.md).
-4. Completar la verificación manual de Postman de la entrega 006 y documentar únicamente los resultados observados.
-5. Implementar a continuación el frontend 007 en `uis/backoffice/`, reutilizando el contrato HTTP y probando carga, resumen y exportación antes del despliegue.
+4. Si se necesitan detalles de la verificación de Postman de 006, recuperar y documentar sus escenarios y resultados sin datos sensibles.
+5. Completar las comprobaciones del backoffice 007 que se requieran antes de cualquier despliegue, incluidas las que no se terminaron en esta sesión.

@@ -2,7 +2,7 @@
 
 **Identificador:** 006-backend-incident-analyzer
 
-**Estado:** Propuesta; no acredita implementación ni pruebas ejecutadas.
+**Estado:** Plan original; la API está implementada. El usuario confirmó una comprobación con Postman el 2026-12-18, sin detallar sus escenarios en esta sesión.
 
 **Fuentes:** [spec.md](./spec.md), [especificación 005](../005-analizador-archivo-incidentes/spec.md) y [analizador local](../../scripts/incidents-analysis/analyze.py).
 

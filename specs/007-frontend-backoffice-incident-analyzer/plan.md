@@ -2,7 +2,7 @@
 
 **Identificador:** 007-backoffice-incident-analyzer
 
-**Estado:** Propuesta; no acredita implementación ni validaciones ejecutadas.
+**Estado:** Plan original; el backoffice está implementado. Consultar el README y el registro de progreso para las comprobaciones y sus límites (2026-12-18).
 
 **Fuentes:** [spec.md](./spec.md), [spec.md de la entrega 006](../006-backend-incident-analyzer/spec.md), [DESIGN.md](../../uis/website/docs/DESIGN.md) y [README de interfaces](../../uis/README.es.md).
 

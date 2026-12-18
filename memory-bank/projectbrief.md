@@ -24,4 +24,4 @@ Como consecuencia, los consultores invierten demasiado tiempo en tareas administ
 
 El proyecto aborda esta brecha mediante plataformas y automatizaciones conectadas, respaldadas por datos e IA, para que Nexova pueda reducir el trabajo manual, mejorar la visibilidad y competir con servicios cada vez más automatizados.
 
-Las entregas 005 y 006 incorporan un analizador local y una API FastAPI que permiten resumir backlog, categorías, estados y satisfacción sin compartir correos ni datos individuales con herramientas externas. La API mantiene el último análisis solo en memoria y no añade persistencia permanente.
+Las entregas 005, 006 y 007 incorporan un analizador local, una API FastAPI y un backoffice para cargar archivos y consultar métricas agregadas de backlog, categorías, estados y satisfacción sin compartir correos ni datos individuales con herramientas externas. La API mantiene el último análisis solo en memoria y no añade persistencia permanente.

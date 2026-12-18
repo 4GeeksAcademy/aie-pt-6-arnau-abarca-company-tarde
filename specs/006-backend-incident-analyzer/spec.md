@@ -2,7 +2,7 @@
 
 **Identificador:** 006-backend-incident-analyzer
 
-**Estado:** Propuesta funcional, sin implementación
+**Estado:** Implementado; verificación con Postman confirmada por el usuario el 2026-12-18. Los escenarios concretos de esa comprobación no se detallaron en esta sesión.
 
 **Fuentes:** [Especificación del analizador](../005-analizador-archivo-incidentes/spec.md), [plan funcional](../005-analizador-archivo-incidentes/plan.md) y lógica existente en [analyze.py](../../scripts/incidents-analysis/analyze.py).
 

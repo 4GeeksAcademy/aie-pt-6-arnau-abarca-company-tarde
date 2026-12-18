@@ -15,7 +15,7 @@ Estas herramientas forman el entorno actual de la empresa descrito en [CONTEXT.e
 
 ### Stack del proyecto
 
-El monorepo contiene la landing estática, una página independiente de registro de talento y una API FastAPI para análisis de incidencias. La landing está definida en [spec.md](../specs/001-website-nexova/spec.md); el formulario y su validación local simulada en [spec.md de la entrega 002](../specs/002-talent-form-nexova/spec.md). El header del formulario usa el mismo posicionamiento sticky (`sticky top-0 z-20`) que el de la landing. Las tareas interactivas de aceptación del formulario 4.2–4.9 siguen pendientes; no hay despliegue de producción confirmado.
+El monorepo contiene la landing estática, una página independiente de registro de talento, una API FastAPI y un backoffice para análisis de incidencias. La landing está definida en [spec.md](../specs/001-website-nexova/spec.md); el formulario y su validación local simulada en [spec.md de la entrega 002](../specs/002-talent-form-nexova/spec.md). El header del formulario usa el mismo posicionamiento sticky (`sticky top-0 z-20`) que el de la landing. Las tareas interactivas de aceptación del formulario 4.2–4.9 siguen pendientes; no hay despliegue de producción confirmado.
 
 | Componente de la web  | Implementación y fuente                                                                                                                                                                                                                                                                        |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -53,7 +53,14 @@ Existe además metadata para el paquete privado `@repo/shared-types` en [package
 - El programa recibe una ruta CSV, valida registros y produce métricas agregadas por consola y en `results.csv`. No incorpora FastAPI, persistencia ni frontend.
 - Los archivos CSV de tickets pueden contener correos sensibles. El analizador no debe imprimir, registrar ni exportar direcciones individuales ni otros valores de registro.
 - La API implementada reutiliza esta lógica en [services/api/](../services/api/) y expone `POST /api/incidents/analyze` y `GET /api/incidents/results/export`. La aplicación usa FastAPI, Uvicorn y Pydantic; conserva solo el último análisis válido en memoria.
-- Las verificaciones HTTP ya observaron los resultados `100/96/4`, media `3.84`, respuestas de error y exportación agregada. La evidencia manual de Postman y CORS frente al futuro frontend siguen sujetas a observación en el entorno correspondiente.
+- Las verificaciones HTTP observaron los resultados `100/96/4`, media `3.84`, respuestas de error y exportación agregada. El usuario confirmó que también se realizó la comprobación con Postman, sin detallar sus casos en esta sesión.
+
+### Backoffice de incidencias
+
+- La entrega 007 está implementada en [uis/backoffice/](../uis/backoffice/) con Next.js App Router, React, TypeScript y Tailwind CSS. Permite seleccionar o arrastrar un CSV, consultar métricas agregadas y descargar el resultado.
+- Consume la API 006 mediante `NEXT_PUBLIC_API_URL`. En Codespaces, el navegador necesita una URL accesible para el puerto reenviado de la API; `127.0.0.1` apunta al equipo del navegador, no necesariamente al Codespace. El origen del frontend debe estar permitido por CORS y puede cambiar entre entornos.
+- La comprobación manual del 2026-12-18 confirmó el análisis `100/96/4`, media `3.84`, descarga agregada, retirada y selección del archivo y rechazo de una imagen. El CSV vacío no se comprobó en esa sesión.
+- No hay autenticación, persistencia permanente ni despliegue de producción confirmado. El último análisis vive en memoria en la API y se pierde al reiniciarla.
 
 ### Ejecución y verificaciones de la web
 

@@ -25,7 +25,9 @@ Para tareas transversales, consulta también `docs/ARQUITECTURE_PROPOSAL.md` com
 
 - El analizador de incidencias puede procesar CSV locales con datos sensibles, pero no debe enviar correos ni valores individuales a herramientas externas.
 - Consola, logs, errores y CSV exportado deben mostrar métricas agregadas. No imprimir ni registrar direcciones de clientes ni otros campos individuales.
-- La API de incidentes está implementada en `services/api/` según `specs/006-backend-incident-analyzer/spec.md`. No afirmar que esté desplegada ni que Postman esté probado sin evidencia observada.
+- La API de incidentes está implementada en `services/api/` según `specs/006-backend-incident-analyzer/spec.md`. El usuario confirmó una comprobación con Postman; no atribuirle casos concretos sin evidencia ni afirmar que la API esté desplegada.
+- El backoffice de incidencias está implementado en `uis/backoffice/`. Mantén en la interfaz y la exportación solo métricas agregadas y no registres ni compartas datos individuales.
+- Para diagnosticar la conexión, comprueba que la API y el frontend estén activos, sus URL y la configuración CORS. En Codespaces, usa una URL del puerto de la API accesible desde el navegador y no supongas que una URL reenviada sea válida en otros entornos. No incluyas secretos en `NEXT_PUBLIC_API_URL`.
 
 ## Alcance y protección
 
