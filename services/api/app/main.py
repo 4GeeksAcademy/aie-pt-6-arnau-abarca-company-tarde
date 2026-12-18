@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.utils import get_openapi
 
 from app.routes.incidents import router as incidents_router
@@ -6,6 +7,14 @@ from app.schemas.incidents import APIErrorResponse, AnalysisResponse
 
 
 app = FastAPI(title="Nexova Incident Analyzer API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:3000", "http://localhost:3000"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
+)
 
 
 def custom_openapi() -> dict:

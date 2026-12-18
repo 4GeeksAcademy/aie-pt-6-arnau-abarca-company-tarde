@@ -1,6 +1,6 @@
 # Contexto técnico
 
-**Actualizado:** 2026-12-17.
+**Actualizado:** 2026-12-18.
 
 ## Stack tecnológico
 
@@ -15,7 +15,7 @@ Estas herramientas forman el entorno actual de la empresa descrito en [CONTEXT.e
 
 ### Stack del proyecto
 
-El monorepo contiene la landing estática y una página independiente de registro de talento, sin backend. La landing está definida en [spec.md](../specs/001-website-nexova/spec.md); el formulario y su validación local simulada en [spec.md de la entrega 002](../specs/002-talent-form-nexova/spec.md). El header del formulario usa el mismo posicionamiento sticky (`sticky top-0 z-20`) que el de la landing. Las tareas interactivas de aceptación del formulario 4.2–4.9 siguen pendientes; no hay despliegue de producción confirmado.
+El monorepo contiene la landing estática, una página independiente de registro de talento y una API FastAPI para análisis de incidencias. La landing está definida en [spec.md](../specs/001-website-nexova/spec.md); el formulario y su validación local simulada en [spec.md de la entrega 002](../specs/002-talent-form-nexova/spec.md). El header del formulario usa el mismo posicionamiento sticky (`sticky top-0 z-20`) que el de la landing. Las tareas interactivas de aceptación del formulario 4.2–4.9 siguen pendientes; no hay despliegue de producción confirmado.
 
 | Componente de la web  | Implementación y fuente                                                                                                                                                                                                                                                                        |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -30,7 +30,7 @@ La entrada Tailwind genera `assets/styles.css` minificado, excluido de Git junto
 
 **Incidencia operativa confirmada (2026-10-23):** el CSS generado puede no estar presente tras un checkout o una limpieza porque está ignorado por Git. La landing se visualiza sin sus estilos hasta ejecutar `npm run build`. Además, iniciar `http-server` desde la raíz del monorepo sirve el contenido equivocado: `/` puede mostrar un índice y las rutas relativas de la landing responden 404. Ejecutar y servir desde `uis/website/`; el diagnóstico debe comprobar el directorio, no inferir que el build o el servidor son correctos por una respuesta 200 en `/`.
 
-Existe además metadata para el paquete privado `@repo/shared-types` en [package.json del paquete compartido](../packages/shared/package.json); no implica un runner de workspace en la raíz. La guía [README.es.md](../README.es.md) recomienda **FastAPI** para una API centralizada, pero esa API no está implementada. La elección de HTML estático solo confirma el frontend de la landing; no decide el stack de futuras interfaces, base de datos, modelos de IA, autenticación o despliegue.
+Existe además metadata para el paquete privado `@repo/shared-types` en [package.json del paquete compartido](../packages/shared/package.json); no implica un runner de workspace en la raíz. La guía [README.es.md](../README.es.md) recomienda **FastAPI** para una API centralizada; el caso de incidencias ya tiene una implementación en [services/api/](../services/api/). La elección de HTML estático solo confirma el frontend de la landing; no decide el stack de futuras interfaces, base de datos, modelos de IA, autenticación o despliegue.
 
 ### Talent Pipeline Tracker (añadido 2026-12-11)
 
@@ -52,7 +52,8 @@ Existe además metadata para el paquete privado `@repo/shared-types` en [package
 - La entrega implementada está en [scripts/incidents-analysis/analyze.py](../scripts/incidents-analysis/analyze.py), con documentación en [README.es.md](../scripts/incidents-analysis/README.es.md).
 - El programa recibe una ruta CSV, valida registros y produce métricas agregadas por consola y en `results.csv`. No incorpora FastAPI, persistencia ni frontend.
 - Los archivos CSV de tickets pueden contener correos sensibles. El analizador no debe imprimir, registrar ni exportar direcciones individuales ni otros valores de registro.
-- La API propuesta para reutilizar esta lógica se describe en [spec.md de la entrega 006](../specs/006-backend-incident-analyzer/spec.md). Sigue pendiente de implementación.
+- La API implementada reutiliza esta lógica en [services/api/](../services/api/) y expone `POST /api/incidents/analyze` y `GET /api/incidents/results/export`. La aplicación usa FastAPI, Uvicorn y Pydantic; conserva solo el último análisis válido en memoria.
+- Las verificaciones HTTP ya observaron los resultados `100/96/4`, media `3.84`, respuestas de error y exportación agregada. La evidencia manual de Postman y CORS frente al futuro frontend siguen sujetas a observación en el entorno correspondiente.
 
 ### Ejecución y verificaciones de la web
 

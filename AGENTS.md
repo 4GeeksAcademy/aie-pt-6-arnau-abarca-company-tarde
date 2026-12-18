@@ -1,6 +1,6 @@
 # Instrucciones del proyecto
 
-**Actualizado:** 2026-12-17.
+**Actualizado:** 2026-12-18.
 
 Estas instrucciones se aplican a todo el monorepo. Conserva las convenciones locales de cada carpeta y limita cada tarea al alcance solicitado.
 
@@ -25,7 +25,7 @@ Para tareas transversales, consulta también `docs/ARQUITECTURE_PROPOSAL.md` com
 
 - El analizador de incidencias puede procesar CSV locales con datos sensibles, pero no debe enviar correos ni valores individuales a herramientas externas.
 - Consola, logs, errores y CSV exportado deben mostrar métricas agregadas. No imprimir ni registrar direcciones de clientes ni otros campos individuales.
-- La API propuesta en `specs/006-backend-incident-analyzer/spec.md` no está implementada hasta que existan código y validaciones verificadas en `services/api/`.
+- La API de incidentes está implementada en `services/api/` según `specs/006-backend-incident-analyzer/spec.md`. No afirmar que esté desplegada ni que Postman esté probado sin evidencia observada.
 
 ## Alcance y protección
 
